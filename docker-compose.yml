@@ -1,0 +1,166 @@
+name: chinamarket
+
+x-dotnet-env: &dotnet-env
+  ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+  DOTNET_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+  ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Include Error Detail=true"
+  ConnectionStrings__Hangfire: "Host=postgres;Port=5432;Database=${HANGFIRE_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+  ConnectionStrings__Redis: "redis:6379,abortConnect=false"
+  RabbitMq__Host: rabbitmq
+  RabbitMq__VirtualHost: /
+  RabbitMq__Username: ${RABBITMQ_USER}
+  RabbitMq__Password: ${RABBITMQ_PASSWORD}
+  Serilog__WriteTo__1__Args__serverUrl: http://seq:5341
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://seq:5341/ingest/otlp
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  TZ: America/Sao_Paulo
+
+services:
+  postgres:
+    image: timescale/timescaledb-ha:pg17
+    profiles: ["infra"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      PGDATA: /home/postgres/pgdata/data
+      TZ: America/Sao_Paulo
+    command: >
+      postgres -c shared_preload_libraries=timescaledb
+               -c max_connections=200
+               -c timezone=America/Sao_Paulo
+    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    volumes:
+      - pgdata:/home/postgres/pgdata/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["infra"]
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports: ["${REDIS_PORT:-6379}:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    profiles: ["infra"]
+    hostname: chinamarket-mq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes: [mqdata:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  seq:
+    image: datalust/seq:2024.3
+    profiles: ["infra"]
+    environment:
+      ACCEPT_EULA: "Y"
+      SEQ_FIRSTRUN_ADMINPASSWORDHASH: ${SEQ_ADMIN_PASSWORD_HASH:-}
+    ports:
+      - "${SEQ_UI_PORT:-8081}:80"
+      - "${SEQ_INGEST_PORT:-5341}:5341"
+    volumes: [seqdata:/data]
+    healthcheck:
+      # A imagem datalust/seq não traz curl; o seqcli embutido sonda o /health (desvio registrado do spec 00-02)
+      test: ["CMD", "/seqsvr/Client/seqcli", "node", "health", "-s", "http://localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: src/ChinaMarket.Web/Dockerfile
+    image: chinamarket/web:${IMAGE_TAG:-dev}
+    profiles: ["app"]
+    environment:
+      <<: *dotnet-env
+      ASPNETCORE_URLS: http://+:8080
+      Admin__Email: ${ADMIN_EMAIL}
+      Admin__Password: ${ADMIN_PASSWORD}
+    ports: ["${WEB_PORT:-8080}:8080"]
+    volumes: [dpkeys:/root/.aspnet/DataProtection-Keys]
+    depends_on:
+      postgres:  { condition: service_healthy }
+      redis:     { condition: service_healthy }
+      rabbitmq:  { condition: service_healthy }
+      seq:       { condition: service_started }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  worker-supplier:
+    build: { context: ., dockerfile: src/Worker.Dockerfile, args: { WORKER: Supplier } }
+    image: chinamarket/worker-supplier:${IMAGE_TAG:-dev}
+    profiles: ["workers"]
+    environment: { <<: *dotnet-env }
+    volumes: [dpkeys:/root/.aspnet/DataProtection-Keys, evidence:/app/evidence]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis:    { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    shm_size: 1gb
+    # SIGTERM: casa com HostOptions.ShutdownTimeout=90s do worker (spec 01-05, cancelamento gracioso)
+    stop_grace_period: 90s
+    restart: unless-stopped
+
+  worker-marketplace:
+    build: { context: ., dockerfile: src/Worker.Dockerfile, args: { WORKER: Marketplace } }
+    image: chinamarket/worker-marketplace:${IMAGE_TAG:-dev}
+    profiles: ["workers"]
+    environment: { <<: *dotnet-env }
+    volumes: [dpkeys:/root/.aspnet/DataProtection-Keys, evidence:/app/evidence]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis:    { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    shm_size: 1gb
+    restart: unless-stopped
+
+  worker-purchase:
+    build: { context: ., dockerfile: src/Worker.Dockerfile, args: { WORKER: Purchase } }
+    image: chinamarket/worker-purchase:${IMAGE_TAG:-dev}
+    profiles: ["workers"]
+    environment: { <<: *dotnet-env }
+    volumes: [dpkeys:/root/.aspnet/DataProtection-Keys, evidence:/app/evidence]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis:    { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    shm_size: 1gb
+    deploy: { replicas: 1 }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  mqdata:
+  seqdata:
+  dpkeys:
+  evidence:
