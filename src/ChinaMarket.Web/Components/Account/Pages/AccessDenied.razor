@@ -1,0 +1,17 @@
+@page "/Account/AccessDenied"
+@layout AccountLayout
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+@using ChinaMarket.Web.Components.Account.Shared
+
+<PageTitle>Acesso negado — ChinaMarket</PageTitle>
+
+<MudPaper Class="pa-8 mx-auto mt-16" MaxWidth="420px" Elevation="3">
+    <MudStack Spacing="3">
+        <MudText Typo="Typo.h5" Align="Align.Center">ChinaMarket</MudText>
+        <MudAlert Severity="Severity.Warning">
+            Você não tem permissão para acessar esta página. Fale com um administrador se precisar do acesso.
+        </MudAlert>
+        <MudLink Href="/" Underline="Underline.Always">Voltar ao início</MudLink>
+    </MudStack>
+</MudPaper>

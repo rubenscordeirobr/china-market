@@ -1,0 +1,25 @@
+@* Mensagem de status das páginas de conta SSR: parâmetro direto ou cookie de redirect
+   (IdentityRedirectManager.RedirectToWithStatus). Só há mensagens de erro nesses fluxos. *@
+@using ChinaMarket.Web.Infrastructure
+
+@if (!string.IsNullOrEmpty(DisplayMessage))
+{
+    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Dense="true">@DisplayMessage</MudAlert>
+}
+
+@code {
+    private string? _messageFromCookie;
+
+    [Parameter] public string? Message { get; set; }
+
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private string? DisplayMessage => Message ?? _messageFromCookie;
+
+    protected override void OnInitialized()
+    {
+        _messageFromCookie = HttpContext?.Request.Cookies[IdentityRedirectManager.StatusCookieName];
+        if (_messageFromCookie is not null)
+            HttpContext?.Response.Cookies.Delete(IdentityRedirectManager.StatusCookieName);
+    }
+}

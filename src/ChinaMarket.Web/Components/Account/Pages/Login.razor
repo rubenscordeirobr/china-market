@@ -1,0 +1,80 @@
+@page "/Account/Login"
+@layout AccountLayout
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+@using System.ComponentModel.DataAnnotations
+@using ChinaMarket.Core.Entities
+@using ChinaMarket.Web.Components.Account.Shared
+@using ChinaMarket.Web.Infrastructure
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AppUser> SignIn
+@inject ILogger<Login> Log
+@inject IdentityRedirectManager Redirect
+
+<PageTitle>Entrar — ChinaMarket</PageTitle>
+
+<MudPaper Class="pa-8 mx-auto mt-16" MaxWidth="420px" Elevation="3">
+    <MudStack Spacing="3">
+        <MudText Typo="Typo.h5" Align="Align.Center">ChinaMarket</MudText>
+        <MudText Typo="Typo.body2" Align="Align.Center" Class="mud-text-secondary">Arbitragem China → Brasil</MudText>
+
+        <StatusMessage Message="@_error" />
+
+        <EditForm Model="Input" method="post" OnValidSubmit="LoginUserAsync" FormName="login">
+            <DataAnnotationsValidator />
+            <MudStack Spacing="2">
+                <MudStaticTextField @bind-Value="Input.Email" Label="E-mail" InputType="InputType.Email"
+                                    For="() => Input.Email" autocomplete="username" />
+                <MudStaticTextField @bind-Value="Input.Password" Label="Senha" InputType="InputType.Password"
+                                    For="() => Input.Password" autocomplete="current-password" />
+                <MudStaticCheckBox @bind-Value="Input.RememberMe" Label="Manter conectado" />
+                <MudStaticButton Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" FormAction="FormAction.Submit">
+                    Entrar
+                </MudStaticButton>
+            </MudStack>
+        </EditForm>
+    </MudStack>
+</MudPaper>
+
+@code {
+    private string? _error;
+
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromForm] private InputModel Input { get; set; } = default!;
+
+    [SupplyParameterFromQuery] private string? ReturnUrl { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new InputModel();
+        if (HttpMethods.IsGet(HttpContext.Request.Method))
+            await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+    }
+
+    private async Task LoginUserAsync()
+    {
+        var result = await SignIn.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: true);
+        if (result.Succeeded)
+        {
+            Log.LogInformation("Login de {Email}", Input.Email);
+            Redirect.RedirectTo(ReturnUrl);
+        }
+        else if (result.IsLockedOut)
+        {
+            _error = "Conta bloqueada temporariamente após tentativas inválidas.";
+        }
+        else
+        {
+            _error = "E-mail ou senha inválidos.";
+        }
+    }
+
+    private sealed class InputModel
+    {
+        [Required(ErrorMessage = "Informe o e-mail"), EmailAddress] public string Email { get; set; } = "";
+        [Required(ErrorMessage = "Informe a senha")] public string Password { get; set; } = "";
+        public bool RememberMe { get; set; }
+    }
+}

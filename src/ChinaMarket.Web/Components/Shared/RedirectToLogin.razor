@@ -1,0 +1,7 @@
+@inject NavigationManager Nav
+@code {
+    // Fallback interativo do AuthorizeRouteView; o caso comum (request anônimo) já é
+    // redirecionado pelo cookie handler (fallback policy) antes de renderizar.
+    protected override void OnInitialized() =>
+        Nav.NavigateTo($"Account/Login?returnUrl={Uri.EscapeDataString(Nav.ToBaseRelativePath(Nav.Uri))}", forceLoad: true);
+}
