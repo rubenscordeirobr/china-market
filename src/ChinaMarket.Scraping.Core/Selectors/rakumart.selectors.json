@@ -1,0 +1,59 @@
+{
+  "$schema": "./SelectorSchema.json",
+  "site": "rakumart",
+  "version": "2026-08-21.1",
+  "baseUrl": "https://www.rakumart.com.br",
+  "pages": {
+    "home": {
+      "url": "/",
+      "selectors": {
+        "searchInput": { "css": "input[type=search], input[placeholder*='Pesquis']", "role": "searchbox", "name": "Pesquisar", "required": true, "note": "HIPÓTESE: input de busca no header — validar dia 1" },
+        "searchButton": { "role": "button", "name": "Pesquisar", "required": false, "note": "HIPÓTESE: pode ser Enter no input" },
+        "cookieAccept": { "role": "button", "name": "Aceitar", "required": false }
+      }
+    },
+    "search": {
+      "url": "/search?keyword={keyword}&page={page}",
+      "selectors": {
+        "resultCard": { "css": "[data-testid='product-card'], .goods-item, .product-card, [class*='SearchGoods'] li", "required": true, "note": "HIPÓTESE — validar dia 1" },
+        "cardLink": { "css": "a[href*='/product'], a[href*='goods_id']", "attr": "href", "required": true, "note": "HIPÓTESE" },
+        "cardTitle": { "css": ".title, .goods-title", "required": true, "note": "HIPÓTESE" },
+        "cardPrice": { "css": ".price, .goods-price", "required": true, "note": "HIPÓTESE" },
+        "cardImage": { "css": "img", "attr": "src", "required": false },
+        "emptyState": { "text": "Nenhum resultado", "required": false },
+        "nextPage": { "role": "link", "name": "Próxima", "required": false, "note": "HIPÓTESE: ou botão '>' / .el-pager .next" }
+      },
+      "intercept": { "urlGlob": "**/api/**/search**", "required": false, "jsonPath": "$.data.result", "note": "HIPÓTESE — preencher após dia 1" }
+    },
+    "product": {
+      "url": "/product/{externalId}",
+      "selectors": {
+        "title": { "css": "h1, .goods-title", "required": true, "note": "HIPÓTESE" },
+        "priceBlock": { "css": ".price-box, .goods-price-box", "required": true, "note": "HIPÓTESE: contém faixas por quantidade" },
+        "priceTier": { "css": ".price-box .price-item, .step-price li", "required": false, "note": "cada item: qty 'a partir de N' + preço" },
+        "tierQty": { "css": ".qty, .quantity", "required": false, "note": "HIPÓTESE: sub-seletor de priceTier" },
+        "tierPrice": { "css": ".price, .value", "required": false, "note": "HIPÓTESE: sub-seletor de priceTier" },
+        "moq": { "text": "Mínimo", "required": false, "note": "HIPÓTESE: texto 'Pedido mínimo: 2 peças'" },
+        "skuGroup": { "css": ".sku-group, .goods-sku .sku-item", "required": false, "note": "grupo de variação (Cor, Tamanho)" },
+        "skuGroupName": { "css": ".sku-name, .label", "required": false },
+        "skuOption": { "css": ".sku-value, .option", "required": false },
+        "skuTable": { "css": ".sku-table tr.item, .sku-list .item", "required": false, "note": "linha com opções + preço + estoque" },
+        "skuRowSku": { "css": "[data-sku]", "attr": "data-sku", "required": false, "note": "HIPÓTESE: sku na própria linha" },
+        "skuRowOption": { "css": "[data-name]", "attr": "data-name", "required": false, "note": "HIPÓTESE: <span data-name='Cor'>Preto</span>" },
+        "skuRowPrice": { "css": ".price", "required": false, "note": "HIPÓTESE: célula de preço da linha" },
+        "skuRowStock": { "css": ".stock", "required": false, "note": "HIPÓTESE: célula de estoque da linha" },
+        "skuRowImage": { "css": "img", "attr": "src", "required": false },
+        "weight": { "text": "Peso", "required": false, "note": "HIPÓTESE: 'Peso: 0,25 kg' ou na ficha técnica" },
+        "images": { "css": ".goods-gallery img, .swiper-slide img", "attr": "src", "required": true },
+        "sellerName": { "css": ".shop-name, .seller-name", "required": false },
+        "sellerLink": { "css": "a[href*='/shop'], a[href*='/store']", "attr": "href", "required": false },
+        "sellerRating": { "css": ".shop-rating, .seller-score", "required": false },
+        "sellerReviews": { "text": "avaliações", "required": false, "note": "HIPÓTESE: '87 avaliações'" },
+        "soldCount": { "text": "vendidos", "required": false },
+        "shippingEst": { "text": "Frete estimado", "required": false, "note": "HIPÓTESE: bloco de estimativa internacional por kg" },
+        "outOfStock": { "text": "Esgotado", "required": false }
+      },
+      "intercept": { "urlGlob": "**/goods/detail**", "required": false, "jsonPath": "$.data", "note": "HIPÓTESE — preferir JSON se existir" }
+    }
+  }
+}
