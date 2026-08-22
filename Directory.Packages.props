@@ -33,9 +33,9 @@
     <PackageVersion Include="Hangfire.AspNetCore" Version="1.8.17" />
     <PackageVersion Include="Hangfire.PostgreSql" Version="1.20.10" />
     <!-- UI -->
-    <PackageVersion Include="MudBlazor" Version="8.2.0" />
+    <PackageVersion Include="MudBlazor" Version="9.1.0" />
     <!-- Componentes MudStatic* p/ formulários SSR (login — spec 00-05); 3.2.0 é a última compatível com MudBlazor 8.2.0 -->
-    <PackageVersion Include="Extensions.MudBlazor.StaticInput" Version="3.2.0" />
+    <PackageVersion Include="Extensions.MudBlazor.StaticInput" Version="4.1.0" />
     <PackageVersion Include="Blazor-ApexCharts" Version="3.4.0" />
     <PackageVersion Include="FluentValidation" Version="11.11.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
