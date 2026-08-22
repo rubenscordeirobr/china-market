@@ -1,0 +1,814 @@
+{
+  "_fixtureNote": "FIXTURE SINTETICA (spec 01-04) - reconhecimento dia 1 pendente; estrutura HIPOTESE de /fn/search-pc/index",
+  "mods": {
+    "itemList": {
+      "content": [
+        {
+          "productId": 1005006123400001,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 01"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 21.27,
+              "currency": "BRL",
+              "formattedPrice": "R$ 21,27"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-01.jpg"
+          },
+          "trade": {
+            "tradeDesc": "348 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400002,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 02"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 22.64,
+              "currency": "BRL",
+              "formattedPrice": "R$ 22,64"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-02.jpg"
+          },
+          "trade": {
+            "tradeDesc": "435 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400003,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 03"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 24.01,
+              "currency": "BRL",
+              "formattedPrice": "R$ 24,01"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-03.jpg"
+          },
+          "trade": {
+            "tradeDesc": "522 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400004,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 04"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 25.38,
+              "currency": "BRL",
+              "formattedPrice": "R$ 25,38"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-04.jpg"
+          },
+          "trade": {
+            "tradeDesc": "609 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400005,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 05"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 26.75,
+              "currency": "BRL",
+              "formattedPrice": "R$ 26,75"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-05.jpg"
+          },
+          "trade": {
+            "tradeDesc": "696 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400006,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 06"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 28.12,
+              "currency": "BRL",
+              "formattedPrice": "R$ 28,12"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-06.jpg"
+          },
+          "trade": {
+            "tradeDesc": "783 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400007,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 07"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 29.49,
+              "currency": "BRL",
+              "formattedPrice": "R$ 29,49"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-07.jpg"
+          },
+          "trade": {
+            "tradeDesc": "870 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400008,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 08"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 30.86,
+              "currency": "BRL",
+              "formattedPrice": "R$ 30,86"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-08.jpg"
+          },
+          "trade": {
+            "tradeDesc": "957 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400009,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 09"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 32.23,
+              "currency": "BRL",
+              "formattedPrice": "R$ 32,23"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-09.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1044 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400010,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 10"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 33.6,
+              "currency": "BRL",
+              "formattedPrice": "R$ 33,60"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-10.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1131 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400011,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 11"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 34.97,
+              "currency": "BRL",
+              "formattedPrice": "R$ 34,97"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-11.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1218 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400012,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 12"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 36.34,
+              "currency": "BRL",
+              "formattedPrice": "R$ 36,34"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-12.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1305 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400013,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 13"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 37.71,
+              "currency": "BRL",
+              "formattedPrice": "R$ 37,71"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-13.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1392 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400014,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 14"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 39.08,
+              "currency": "BRL",
+              "formattedPrice": "R$ 39,08"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-14.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1479 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400015,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 15"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 40.45,
+              "currency": "BRL",
+              "formattedPrice": "R$ 40,45"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-15.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1566 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400016,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 16"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 41.82,
+              "currency": "BRL",
+              "formattedPrice": "R$ 41,82"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-16.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1653 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400017,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 17"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 43.19,
+              "currency": "BRL",
+              "formattedPrice": "R$ 43,19"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-17.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1740 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400018,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 18"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 44.56,
+              "currency": "BRL",
+              "formattedPrice": "R$ 44,56"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-18.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1827 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400019,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 19"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 45.93,
+              "currency": "BRL",
+              "formattedPrice": "R$ 45,93"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-19.jpg"
+          },
+          "trade": {
+            "tradeDesc": "1914 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400020,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 20"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 47.3,
+              "currency": "BRL",
+              "formattedPrice": "R$ 47,30"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-20.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2001 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400021,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 21"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 48.67,
+              "currency": "BRL",
+              "formattedPrice": "R$ 48,67"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-21.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2088 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400022,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 22"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 50.04,
+              "currency": "BRL",
+              "formattedPrice": "R$ 50,04"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-22.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2175 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400023,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 23"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 51.41,
+              "currency": "BRL",
+              "formattedPrice": "R$ 51,41"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-23.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2262 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400024,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 24"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 52.78,
+              "currency": "BRL",
+              "formattedPrice": "R$ 52,78"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-24.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2349 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400025,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 25"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 54.15,
+              "currency": "BRL",
+              "formattedPrice": "R$ 54,15"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-25.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2436 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400026,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 26"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 55.52,
+              "currency": "BRL",
+              "formattedPrice": "R$ 55,52"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-26.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2523 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400027,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 27"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 56.89,
+              "currency": "BRL",
+              "formattedPrice": "R$ 56,89"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-27.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2610 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400028,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 28"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 58.26,
+              "currency": "BRL",
+              "formattedPrice": "R$ 58,26"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-28.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2697 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400029,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 29"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 59.63,
+              "currency": "BRL",
+              "formattedPrice": "R$ 59,63"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-29.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2784 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400030,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 30"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 61.0,
+              "currency": "BRL",
+              "formattedPrice": "R$ 61,00"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-30.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2871 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400031,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 31"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 62.37,
+              "currency": "BRL",
+              "formattedPrice": "R$ 62,37"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-31.jpg"
+          },
+          "trade": {
+            "tradeDesc": "2958 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400032,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 32"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 63.74,
+              "currency": "BRL",
+              "formattedPrice": "R$ 63,74"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-32.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3045 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400033,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 33"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 65.11,
+              "currency": "BRL",
+              "formattedPrice": "R$ 65,11"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-33.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3132 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400034,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 34"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 66.48,
+              "currency": "BRL",
+              "formattedPrice": "R$ 66,48"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-34.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3219 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400035,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 35"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 67.85,
+              "currency": "BRL",
+              "formattedPrice": "R$ 67,85"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-35.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3306 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400036,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 36"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 69.22,
+              "currency": "BRL",
+              "formattedPrice": "R$ 69,22"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-36.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3393 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400037,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 37"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 70.59,
+              "currency": "BRL",
+              "formattedPrice": "R$ 70,59"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-37.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3480 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400038,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 38"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 71.96,
+              "currency": "BRL",
+              "formattedPrice": "R$ 71,96"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-38.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3567 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400039,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 39"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 73.33,
+              "currency": "BRL",
+              "formattedPrice": "R$ 73,33"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-39.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3654 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400040,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 40"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 74.7,
+              "currency": "BRL",
+              "formattedPrice": "R$ 74,70"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-40.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3741 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400041,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 41"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 76.07,
+              "currency": "BRL",
+              "formattedPrice": "R$ 76,07"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-41.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3828 vendidos"
+          }
+        },
+        {
+          "productId": 1005006123400042,
+          "title": {
+            "displayTitle": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruido Modelo 42"
+          },
+          "prices": {
+            "salePrice": {
+              "minPrice": 77.44,
+              "currency": "BRL",
+              "formattedPrice": "R$ 77,44"
+            }
+          },
+          "image": {
+            "imgUrl": "//ae01.alicdn.com/kf/tws-42.jpg"
+          },
+          "trade": {
+            "tradeDesc": "3915 vendidos"
+          }
+        }
+      ]
+    },
+    "searchCountText": {
+      "total": 4200
+    }
+  },
+  "pageInfo": {
+    "page": 1,
+    "pageSize": 60
+  }
+}

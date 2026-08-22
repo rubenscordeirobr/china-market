@@ -1,0 +1,10 @@
+{
+  "_fixtureNote": "FIXTURE SINTÉTICA (spec 01-04) — produto sem productInfoComponent.subject/titleModule.subject: ParseProduct deve lançar ParseException.",
+  "productInfoComponent": { "id": 1005009999999999 },
+  "priceComponent": {
+    "discountPrice": {
+      "minActivityAmount": { "value": 19.90, "currency": "BRL", "formatedAmount": "R$ 19,90" }
+    }
+  },
+  "imageComponent": { "imagePathList": ["//ae01.alicdn.com/kf/x.jpg"] }
+}

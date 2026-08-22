@@ -1,0 +1,25 @@
+{
+  "_fixtureNote": "FIXTURE SINTÉTICA (spec 01-04) — produto simples: SKU único, sem grupo 'Enviar de', sem peso. Cobre os caminhos opcionais do parser.",
+  "productInfoComponent": {
+    "id": 1005005987654321,
+    "subject": "Capa de Silicone Transparente para Smartphone 6.1\" Anti-Impacto"
+  },
+  "priceComponent": {
+    "discountPrice": {
+      "minActivityAmount": { "value": 7.49, "currency": "BRL", "formatedAmount": "R$ 7,49" }
+    },
+    "skuPriceList": [
+      { "skuId": "12000031111111111", "skuPropIds": "", "skuVal": { "skuAmount": { "value": 7.49, "currency": "BRL" }, "availQuantity": 4310 } }
+    ]
+  },
+  "skuComponent": { "productSKUPropertyList": [] },
+  "sellerComponent": { "storeNum": 445566, "storeName": "Capinhas BR Dropship" },
+  "storeComponent": { "evarageStar": "4.4", "positiveRate": "91.0%", "followers": 502 },
+  "tradeComponent": { "formatTradeCount": "10.582 vendidos" },
+  "webGeneralFreightCalculateComponent": {
+    "originalLayoutResultList": [
+      { "bizData": { "displayAmount": 8.90, "currency": "BRL", "deliveryDayMin": 25, "deliveryDayMax": 45, "shippingCompany": "AliExpress Standard" } }
+    ]
+  },
+  "imageComponent": { "imagePathList": ["//ae01.alicdn.com/kf/capa-1.jpg", "//ae01.alicdn.com/kf/capa-2.jpg"] }
+}

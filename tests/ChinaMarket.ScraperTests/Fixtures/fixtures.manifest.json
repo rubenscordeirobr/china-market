@@ -1,0 +1,173 @@
+{
+  "aliexpress/captcha_slider.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "79ff8860bea7fc75816ae0af67e1654e5f5850aed6e300d93fe70ad8f99c0ff9",
+    "notes": "página com slider captcha (baxia/nc_iconfont)",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "aliexpress/mtop_shipsfrom_brasil.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "133c602375e69893c9e6dd3639b784751a2f29df9dc5056cef993e9656138329",
+    "notes": "mtop ships-from Brasil (frete/entrega local)",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "aliexpress/product_capa-simples.embedded.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "5d4817b10d55949338cf7b042e5df1ef5e17b6a10ba316b05704bb9763023cc1",
+    "notes": "produto simples sem variação",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "aliexpress/product_sem-titulo.embedded.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "0514c7be026ef56938413d95b3f984bd742c5341bee20e5ea1154be66a44233c",
+    "notes": "JSON sem título — ParseException",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "aliexpress/product_tws_multi-sku.embedded.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "ba42f2c543790692f4dbdd2cdb0db447a01b40284212025c92a3271d44c94268",
+    "notes": "produto multi-SKU (cor×par), BRL",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "aliexpress/product_tws_multi-sku.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "a76921b3ed63f396065cc13dafc7cbdf682ea8bc8cf659441f88029fd29131ec",
+    "notes": "fallback SSR com JSON embutido em <script>",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "aliexpress/search_fone-tws.embedded.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "5a907bbac57b2d542a8ac2b8f68fcaf4a279837b5bcefae453a87bbff566db2c",
+    "notes": "runParams embutido — mesmos ids da XHR",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "aliexpress/search_fone-tws.xhr.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "2f984a1ab8f402e4aec36ec7fa49167963f6e4726788773f7acd031d7098090e",
+    "notes": "XHR de busca BRL — 40+ cards",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "aliexpress/search_fone-tws_usd.xhr.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "a5c97075b05fb70d6fb243d4a1fab2c6283e90ad7fe06a938a1b2ce0018bab11",
+    "notes": "XHR de busca com moeda USD (LocaleMismatch)",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/embedded_product_state.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "bc542686a59a25f0732954f5301cac025be0a9660128479ae68b1d90db04433e",
+    "notes": "window.__NUXT__/__INITIAL_STATE__ (goodsDetail)",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/har/search_fone-tws.har": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "05243965ddcc44fb2129f39b19adece5dd4b87aef42a55c0f41c1a1187464014",
+    "notes": "HAR mínimo da busca (página + XHR); sem binários nem headers sensíveis",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/invalid_product_no-title.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "2ddb60481eb73c1efa48f282ae146e662afa5201447a27c420adce6aee57496d",
+    "notes": "página sem título — ParseException com snippet",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/product_out-of-stock.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "65943ae3cd1ce167f1b0b4003d2b4257c4bc3a901f9557faf085be88939052bd",
+    "notes": "produto esgotado (outOfStock)",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/product_price-tiers.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "a87ea2cb8dc2f5045fb77e813c094f42a0c2579b559af2d20afcb4b112240fed",
+    "notes": "3 faixas de preço por quantidade",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/product_with-variants.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "9882601ccb6d4a3efc238afbdbd7aa60b532f359418aaf01d2f4853d82b746bd",
+    "notes": "3 cores × 2 tamanhos, 2 faixas de preço, peso 0,25 kg",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/search_carregador-usb_p1.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "2f82474e602c96cf0813806f7a1128d94d03a2f582bfe8e48ad119d6901cc9d6",
+    "notes": "busca 'carregador usb' p1 — 20 cards (paginação)",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/search_fone-tws.json": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "ec504b089457cb44f3a7e4173888d170eacb196f7c897dfd7d5ad7c8a51af600",
+    "notes": "XHR de busca — mesmos ids de search_fone-tws_p1.html",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "rakumart/search_fone-tws_p1.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "44ec259ddf642c7a8fa8ede302841ead45fcaf7a6da664454f4fc9cf13d8a68b",
+    "notes": "busca 'fone tws' p1 — 5 cards + link Próxima",
+    "anonymized": true,
+    "synthetic": true
+  },
+  "stealth-check.html": {
+    "sourceUrl": "SINTÉTICA — nenhuma captura real (reconhecimento dia 1 pendente)",
+    "recordedAt": "2026-08-21T12:00:00-03:00",
+    "selectorsVersion": "2026-08-21.1",
+    "sha256": "98108752392e9bea2f103c6f9207f5015d54fd7a49be0fd67dedf10830621a9a",
+    "notes": "página local de auto-checagem dos stealth scripts (webdriver etc.)",
+    "anonymized": true,
+    "synthetic": true
+  }
+}

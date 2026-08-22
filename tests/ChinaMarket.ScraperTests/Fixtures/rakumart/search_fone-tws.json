@@ -1,0 +1,33 @@
+{
+  "_comment": "FIXTURE SINTÉTICA (spec 01-03): XHR de busca HIPÓTESE — mesmos ids de search_fone-tws_p1.html",
+  "code": 0,
+  "data": {
+    "result": [
+      { "goods_id": "R1001", "title": "fone tws modelo 1 atacado", "price": "12.5", "imgUrl": "https://cdn.rakumart.com.br/goods/R1001.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1002", "title": "fone tws modelo 2 atacado", "price": "8.9", "imgUrl": "https://cdn.rakumart.com.br/goods/R1002.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1003", "title": "fone tws modelo 3 atacado", "price": "25", "imgUrl": "https://cdn.rakumart.com.br/goods/R1003.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1004", "title": "fone tws modelo 4 atacado", "price": "1234.56", "imgUrl": "https://cdn.rakumart.com.br/goods/R1004.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1005", "title": "fone tws modelo 5 atacado", "price": "12.5", "imgUrl": "https://cdn.rakumart.com.br/goods/R1005.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1006", "title": "fone tws modelo 6 atacado", "price": "8.9", "imgUrl": "https://cdn.rakumart.com.br/goods/R1006.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1007", "title": "fone tws modelo 7 atacado", "price": "25", "imgUrl": "https://cdn.rakumart.com.br/goods/R1007.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1008", "title": "fone tws modelo 8 atacado", "price": "1234.56", "imgUrl": "https://cdn.rakumart.com.br/goods/R1008.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1009", "title": "fone tws modelo 9 atacado", "price": "12.5", "imgUrl": "https://cdn.rakumart.com.br/goods/R1009.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1010", "title": "fone tws modelo 10 atacado", "price": "8.9", "imgUrl": "https://cdn.rakumart.com.br/goods/R1010.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1011", "title": "fone tws modelo 11 atacado", "price": "25", "imgUrl": "https://cdn.rakumart.com.br/goods/R1011.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1012", "title": "fone tws modelo 12 atacado", "price": "1234.56", "imgUrl": "https://cdn.rakumart.com.br/goods/R1012.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1013", "title": "fone tws modelo 13 atacado", "price": "12.5", "imgUrl": "https://cdn.rakumart.com.br/goods/R1013.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1014", "title": "fone tws modelo 14 atacado", "price": "8.9", "imgUrl": "https://cdn.rakumart.com.br/goods/R1014.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1015", "title": "fone tws modelo 15 atacado", "price": "25", "imgUrl": "https://cdn.rakumart.com.br/goods/R1015.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1016", "title": "fone tws modelo 16 atacado", "price": "1234.56", "imgUrl": "https://cdn.rakumart.com.br/goods/R1016.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1017", "title": "fone tws modelo 17 atacado", "price": "12.5", "imgUrl": "https://cdn.rakumart.com.br/goods/R1017.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1018", "title": "fone tws modelo 18 atacado", "price": "8.9", "imgUrl": "https://cdn.rakumart.com.br/goods/R1018.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1019", "title": "fone tws modelo 19 atacado", "price": "25", "imgUrl": "https://cdn.rakumart.com.br/goods/R1019.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1020", "title": "fone tws modelo 20 atacado", "price": "1234.56", "imgUrl": "https://cdn.rakumart.com.br/goods/R1020.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1021", "title": "fone tws modelo 21 atacado", "price": "12.5", "imgUrl": "https://cdn.rakumart.com.br/goods/R1021.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1022", "title": "fone tws modelo 22 atacado", "price": "8.9", "imgUrl": "https://cdn.rakumart.com.br/goods/R1022.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1023", "title": "fone tws modelo 23 atacado", "price": "25", "imgUrl": "https://cdn.rakumart.com.br/goods/R1023.jpg", "shopName": "TWS Factory Store" },
+      { "goods_id": "R1024", "title": "fone tws modelo 24 atacado", "price": "1234.56", "imgUrl": "https://cdn.rakumart.com.br/goods/R1024.jpg", "shopName": "TWS Factory Store" }
+    ],
+    "total": 24
+  }
+}

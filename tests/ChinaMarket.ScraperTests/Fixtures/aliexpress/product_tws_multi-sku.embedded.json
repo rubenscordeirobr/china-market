@@ -1,0 +1,80 @@
+{
+  "_fixtureNote": "FIXTURE SINTÉTICA (spec 01-04) — reconhecimento dia 1 pendente; estrutura HIPÓTESE do JSON embutido de produto (runParams.data / _d_c_.DCData). Substituir por captura real.",
+  "productInfoComponent": {
+    "id": 1005006123456789,
+    "subject": "Fone TWS Bluetooth 5.3 Sem Fio com Cancelamento de Ruído e Estojo de Carregamento"
+  },
+  "priceComponent": {
+    "discountPrice": {
+      "minActivityAmount": { "value": 89.90, "currency": "BRL", "formatedAmount": "R$ 89,90" },
+      "maxActivityAmount": { "value": 94.90, "currency": "BRL", "formatedAmount": "R$ 94,90" }
+    },
+    "origPrice": {
+      "minAmount": { "value": 179.80, "currency": "BRL", "formatedAmount": "R$ 179,80" }
+    },
+    "skuPriceList": [
+      { "skuId": "12000034567890001", "skuPropIds": "14:193;200007763:201336100", "skuVal": { "skuAmount": { "value": 89.90, "currency": "BRL" }, "availQuantity": 120 } },
+      { "skuId": "12000034567890002", "skuPropIds": "14:194;200007763:201336100", "skuVal": { "skuAmount": { "value": 89.90, "currency": "BRL" }, "availQuantity": 87 } },
+      { "skuId": "12000034567890003", "skuPropIds": "14:195;200007763:201336100", "skuVal": { "skuAmount": { "value": 94.90, "currency": "BRL" }, "availQuantity": 0 } },
+      { "skuId": "12000034567890004", "skuPropIds": "14:196;200007763:201336100", "skuVal": { "skuAmount": { "value": 94.90, "currency": "BRL" }, "availQuantity": 45 } },
+      { "skuId": "12000034567890101", "skuPropIds": "14:193;200007763:201336103", "skuVal": { "skuAmount": { "value": 119.90, "currency": "BRL" }, "availQuantity": 35 } },
+      { "skuId": "12000034567890102", "skuPropIds": "14:194;200007763:201336103", "skuVal": { "skuAmount": { "value": 124.90, "currency": "BRL" }, "availQuantity": 12 } },
+      { "skuId": "12000034567890103", "skuPropIds": "14:195;200007763:201336103", "skuVal": { "skuAmount": { "value": 124.90, "currency": "BRL" }, "availQuantity": 0 } },
+      { "skuId": "12000034567890104", "skuPropIds": "14:196;200007763:201336103", "skuVal": { "skuAmount": { "value": 129.90, "currency": "BRL" }, "availQuantity": 8 } }
+    ]
+  },
+  "skuComponent": {
+    "productSKUPropertyList": [
+      {
+        "skuPropertyId": 14,
+        "skuPropertyName": "Cor",
+        "skuPropertyValues": [
+          { "propertyValueId": 193, "propertyValueName": "Preto", "skuPropertyImagePath": "//ae01.alicdn.com/kf/sku-preto.jpg" },
+          { "propertyValueId": 194, "propertyValueName": "Branco", "skuPropertyImagePath": "//ae01.alicdn.com/kf/sku-branco.jpg" },
+          { "propertyValueId": 195, "propertyValueName": "Azul", "skuPropertyImagePath": "//ae01.alicdn.com/kf/sku-azul.jpg" },
+          { "propertyValueId": 196, "propertyValueName": "Rosa", "skuPropertyImagePath": "//ae01.alicdn.com/kf/sku-rosa.jpg" }
+        ]
+      },
+      {
+        "skuPropertyId": 200007763,
+        "skuPropertyName": "Enviar de",
+        "skuPropertyValues": [
+          { "propertyValueId": 201336100, "propertyValueName": "China", "selected": true },
+          { "propertyValueId": 201336103, "propertyValueName": "Brasil" }
+        ]
+      }
+    ]
+  },
+  "sellerComponent": { "storeNum": 912345, "storeName": "TWS Oficial Store" },
+  "storeComponent": { "evarageStar": "4.7", "positiveRate": "96.4%", "followers": 12873, "openTime": "2019-03-12" },
+  "tradeComponent": { "formatTradeCount": "1.234 vendidos", "tradeCount": 1234 },
+  "webGeneralFreightCalculateComponent": {
+    "originalLayoutResultList": [
+      {
+        "bizData": {
+          "displayAmount": 12.34,
+          "currency": "BRL",
+          "formattedAmount": "R$ 12,34",
+          "deliveryDayMin": 22,
+          "deliveryDayMax": 38,
+          "shippingCompany": "Cainiao Standard"
+        }
+      }
+    ]
+  },
+  "imageComponent": {
+    "imagePathList": [
+      "//ae01.alicdn.com/kf/tws-main.jpg",
+      "//ae01.alicdn.com/kf/tws-2.jpg",
+      "//ae01.alicdn.com/kf/tws-3.jpg",
+      "//ae01.alicdn.com/kf/tws-4.jpg"
+    ]
+  },
+  "productPropComponent": {
+    "props": [
+      { "attrName": "Marca", "attrValue": "NoBrand" },
+      { "attrName": "Peso", "attrValue": "0,05 kg" },
+      { "attrName": "Bluetooth", "attrValue": "5.3" }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "_comment": "FIXTURE SINTÉTICA (spec 01-03): estado embutido (window.__NUXT__/__INITIAL_STATE__) HIPÓTESE — estrutura goodsDetail a confirmar no reconhecimento dia 1 (docs/sites/rakumart.md)",
+  "goodsDetail": {
+    "goodsId": "R6001",
+    "title": "Smartwatch D20 Bluetooth à Prova d'Água — Atacado",
+    "priceRanges": [
+      { "beginAmount": 2, "price": "45.90" },
+      { "beginAmount": 20, "price": "42.50" }
+    ],
+    "moq": 2,
+    "weight": "0.12",
+    "images": [
+      "https://cdn.rakumart.com.br/goods/R6001-1.jpg",
+      "https://cdn.rakumart.com.br/goods/R6001-2.jpg"
+    ],
+    "skus": [
+      { "skuId": "R6001-PT", "specs": { "Cor": "Preto" }, "price": "45.90", "amountOnSale": 300, "imgUrl": "https://cdn.rakumart.com.br/sku/R6001-PT.jpg" },
+      { "skuId": "R6001-RS", "specs": { "Cor": "Rosa" }, "price": "46.90", "amountOnSale": 150, "imgUrl": "https://cdn.rakumart.com.br/sku/R6001-RS.jpg" }
+    ],
+    "shop": { "shopId": "shop777", "name": "D20 Official", "rating": "4.6", "reviewsCount": 210, "soldCount": 5400 },
+    "sellCount": 5400,
+    "shippingEstimate": "38.00"
+  }
+}

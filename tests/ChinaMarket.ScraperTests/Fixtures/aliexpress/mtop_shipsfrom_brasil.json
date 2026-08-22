@@ -1,0 +1,34 @@
+{
+  "_fixtureNote": "FIXTURE SINTÉTICA (spec 01-04) — HIPÓTESE da resposta mtop.aliexpress.pdp.pc.query ao trocar 'Enviar de' para Brasil. Substituir por captura real no dia 1.",
+  "api": "mtop.aliexpress.pdp.pc.query",
+  "v": "1.0",
+  "ret": ["SUCCESS::调用成功"],
+  "data": {
+    "result": {
+      "priceComponent": {
+        "discountPrice": {
+          "minActivityAmount": { "value": 119.90, "currency": "BRL", "formatedAmount": "R$ 119,90" }
+        },
+        "skuPriceList": [
+          { "skuId": "12000034567890101", "skuPropIds": "14:193;200007763:201336103", "skuVal": { "skuAmount": { "value": 119.90, "currency": "BRL" }, "availQuantity": 35 } },
+          { "skuId": "12000034567890102", "skuPropIds": "14:194;200007763:201336103", "skuVal": { "skuAmount": { "value": 124.90, "currency": "BRL" }, "availQuantity": 12 } },
+          { "skuId": "12000034567890104", "skuPropIds": "14:196;200007763:201336103", "skuVal": { "skuAmount": { "value": 129.90, "currency": "BRL" }, "availQuantity": 8 } }
+        ]
+      },
+      "webGeneralFreightCalculateComponent": {
+        "originalLayoutResultList": [
+          {
+            "bizData": {
+              "displayAmount": 0,
+              "currency": "BRL",
+              "formattedAmount": "Frete grátis",
+              "deliveryDayMin": 5,
+              "deliveryDayMax": 9,
+              "shippingCompany": "Correios"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Stealth Check</title>
+</head>
+<body>
+  <h1>Stealth Check</h1>
+  <script>
+    // Página local que expõe os sinais que os detectores de bot inspecionam.
+    // Os testes de Category=Browser leem estes valores via page.EvaluateAsync.
+    window.__stealth = () => {
+      const gl = document.createElement('canvas').getContext('webgl')
+        || document.createElement('canvas').getContext('experimental-webgl');
+      let vendor = null, renderer = null;
+      if (gl) {
+        vendor = gl.getParameter(37445);   // UNMASKED_VENDOR_WEBGL
+        renderer = gl.getParameter(37446); // UNMASKED_RENDERER_WEBGL
+      }
+      return {
+        webdriver: navigator.webdriver,
+        language0: navigator.languages && navigator.languages[0],
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        hardwareConcurrency: navigator.hardwareConcurrency,
+        deviceMemory: navigator.deviceMemory,
+        platform: navigator.platform,
+        pluginsLength: navigator.plugins.length,
+        hasChrome: !!window.chrome,
+        webglVendor: vendor,
+        webglRenderer: renderer,
+      };
+    };
+  </script>
+</body>
+</html>

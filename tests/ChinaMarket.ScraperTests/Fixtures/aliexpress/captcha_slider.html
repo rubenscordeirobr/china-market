@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- FIXTURE SINTÉTICA (spec 01-04): página de desafio slider (anti-bot Alibaba, baxia/punish) —
+       HTML-HIPÓTESE montado a partir dos marcadores conhecidos (baxia-dialog, nc_1_n1z,
+       punish?x5secdata). Reconhecimento dia 1 pendente: provocar o desafio real (15 páginas sem
+       delay) e substituir por captura (ver docs/sites/aliexpress.md). -->
+  <title>Verificação de segurança</title>
+</head>
+<body>
+  <div id="baxia-dialog" class="baxia-dialog">
+    <div class="baxia-dialog-content">
+      <p>Desculpe, precisamos verificar se você não é um robô.</p>
+      <div id="nocaptcha" class="nc-container">
+        <div class="nc_scale">
+          <span id="nc_1_n1z" class="nc_iconfont btn_slide">&#8594;</span>
+          <span class="nc-lang-cnt">Deslize para verificar</span>
+        </div>
+      </div>
+      <iframe src="//pt.aliexpress.com/punish?x5secdata=xNEW7C4vplaceholder" title="punish" width="0" height="0"></iframe>
+    </div>
+  </div>
+  <script>
+    // Simula o humano resolvendo o desafio: o dialog some após ~600 ms.
+    // (Cenário 7 dos testes; no cenário 6 o handler Noop falha antes disso importar.)
+    setTimeout(function () {
+      var d = document.getElementById('baxia-dialog');
+      if (d) { d.parentNode.removeChild(d); }
+    }, 600);
+  </script>
+</body>
+</html>
