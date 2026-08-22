@@ -1,0 +1,67 @@
+@page "/"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using System.Globalization
+@using ChinaMarket.Web.Services.Catalog
+@inject ICatalogService Catalog
+<PageTitle>ChinaMarket — Início</PageTitle>
+<MudText Typo="Typo.h5" Class="mb-4">Visão geral</MudText>
+<MudGrid>
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4 d-flex align-center gap-3" Elevation="1">
+            <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Color="Color.Primary" Size="Size.Large" />
+            <div>
+                <MudText Typo="Typo.caption">Oportunidades ativas</MudText>
+                <MudText Typo="Typo.h5">—</MudText>
+            </div>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4 d-flex align-center gap-3" Elevation="1">
+            <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Color="Color.Primary" Size="Size.Large" />
+            <div>
+                <MudText Typo="Typo.caption">Pedidos em andamento</MudText>
+                <MudText Typo="Typo.h5">—</MudText>
+            </div>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        @* Card "Última varredura" (spec 01-06 §6): contagem de produtos + max(last_scraped_at) *@
+        <MudPaper Class="pa-4 d-flex align-center gap-3" Elevation="1" data-testid="last-scrape-card">
+            <MudIcon Icon="@Icons.Material.Filled.Radar" Color="Color.Primary" Size="Size.Large" />
+            <div>
+                <MudText Typo="Typo.caption">Última varredura</MudText>
+                <MudText Typo="Typo.h5">@LastScrapeValue</MudText>
+                <MudText Typo="Typo.caption">@ProductCountLabel</MudText>
+            </div>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4 d-flex align-center gap-3" Elevation="1">
+            <MudIcon Icon="@Icons.Material.Filled.CurrencyExchange" Color="Color.Primary" Size="Size.Large" />
+            <div>
+                <MudText Typo="Typo.caption">Câmbio USD / CNY</MudText>
+                <MudText Typo="Typo.h5">—</MudText>
+            </div>
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+@code {
+    private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
+
+    private LastScrapeSummary? _scrape;
+
+    protected override async Task OnInitializedAsync() =>
+        _scrape = await Catalog.GetLastScrapeSummaryAsync();
+
+    private string LastScrapeValue => _scrape switch
+    {
+        null => "…",
+        { LastScrapedAt: { } at } => at.ToLocalTime().ToString("dd/MM HH:mm", PtBr),
+        _ => "—",
+    };
+
+    private string ProductCountLabel => _scrape is null
+        ? string.Empty
+        : string.Create(PtBr, $"{_scrape.ProductCount} produtos no catálogo");
+}

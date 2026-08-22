@@ -1,0 +1,8 @@
+/* Ajustes pontuais apenas — a base visual vem do MudBlazor (arquitetura §6.1).
+   A fonte Inter é carregada via <link> no App.razor e aplicada pela tipografia do tema. */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}

@@ -1,0 +1,50 @@
+@inherits LayoutComponentBase
+
+<MudThemeProvider Theme="ChinaMarketTheme.Default" @bind-IsDarkMode="_dark" />
+<MudPopoverProvider />
+<MudDialogProvider CloseOnEscapeKey="true" MaxWidth="MaxWidth.Medium" />
+<MudSnackbarProvider />
+
+@* CascadingValue IsDark (spec 01-06): componentes com JS de gráfico (PriceHistoryChart) seguem o tema *@
+<CascadingValue Value="_dark" Name="IsDark">
+<MudLayout>
+    <MudAppBar Elevation="1" Dense="true">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="ToggleDrawer" />
+        <MudText Typo="Typo.h6" Class="ml-2">ChinaMarket</MudText>
+        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Class="ml-3">China → Brasil</MudChip>
+        <MudSpacer />
+        <AuthorizeView>
+            <Authorized>
+                <MudText Typo="Typo.body2" Class="mr-3">@context.User.Identity?.Name</MudText>
+            </Authorized>
+        </AuthorizeView>
+        <MudIconButton Icon="@(_dark ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                       Color="Color.Inherit" OnClick="() => _dark = !_dark" />
+        <form method="post" action="Account/Logout">
+            <AntiforgeryToken />
+            <MudIconButton ButtonType="ButtonType.Submit" Icon="@Icons.Material.Filled.Logout" Color="Color.Inherit" title="Sair" />
+        </form>
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="_drawer" ClipMode="DrawerClipMode.Always" Elevation="1" Variant="DrawerVariant.Responsive">
+        <NavMenu />
+    </MudDrawer>
+
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="pa-4">
+            <ErrorBoundary>
+                <ChildContent>@Body</ChildContent>
+                <ErrorContent Context="ex">
+                    <MudAlert Severity="Severity.Error" Variant="Variant.Filled">Ocorreu um erro inesperado. Recarregue a página.</MudAlert>
+                </ErrorContent>
+            </ErrorBoundary>
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+</CascadingValue>
+
+@code {
+    private bool _drawer = true;
+    private bool _dark;
+    private void ToggleDrawer() => _drawer = !_drawer;
+}

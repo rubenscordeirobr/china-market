@@ -1,0 +1,15 @@
+<MudNavMenu Color="Color.Primary" Bordered="true">
+    <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Dashboard">Início</MudNavLink>
+    <AuthorizeView Policy="@Policies.CanReviewMatch">
+        <MudNavLink Href="catalogo" Icon="@Icons.Material.Filled.Inventory2">Catálogo</MudNavLink>
+    </AuthorizeView>
+    <MudNavLink Href="oportunidades" Icon="@Icons.Material.Filled.TrendingUp">Oportunidades</MudNavLink>
+    <MudNavLink Href="revisao" Icon="@Icons.Material.Filled.Rule">Revisão de match</MudNavLink>
+    <MudNavLink Href="pedidos" Icon="@Icons.Material.Filled.ShoppingCart">Pedidos</MudNavLink>
+    <AuthorizeView Roles="@Roles.Admin">
+        <MudNavGroup Title="Operações" Icon="@Icons.Material.Filled.Settings" Expanded="true">
+            <MudNavLink Href="operacoes" Icon="@Icons.Material.Filled.MonitorHeart">Saúde dos scrapers</MudNavLink>
+            <MudNavLink Href="hangfire" Target="_blank" Icon="@Icons.Material.Filled.Schedule">Hangfire</MudNavLink>
+        </MudNavGroup>
+    </AuthorizeView>
+</MudNavMenu>

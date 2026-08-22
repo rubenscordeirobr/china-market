@@ -1,0 +1,25 @@
+@page "/Error"
+@using System.Diagnostics
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+
+<PageTitle>ChinaMarket — Erro</PageTitle>
+
+<MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mb-4">
+    Ocorreu um erro ao processar a requisição.
+</MudAlert>
+
+@if (ShowRequestId)
+{
+    <MudText Typo="Typo.body2">Request ID: <code>@RequestId</code></MudText>
+}
+
+@code {
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}
