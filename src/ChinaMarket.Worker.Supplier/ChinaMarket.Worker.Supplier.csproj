@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ChinaMarket.Worker.Supplier</RootNamespace>
+    <UserSecretsId>dotnet-ChinaMarket.Worker.Supplier-ed9eb2dd-0a67-4371-89b4-eb20c457b465</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ChinaMarket.Scraping.Core\ChinaMarket.Scraping.Core.csproj" />
+    <ProjectReference Include="..\ChinaMarket.Matching\ChinaMarket.Matching.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Parser HTML puro dos scrapers (spec 01-03) — versão no Directory.Packages.props -->
+    <PackageReference Include="AngleSharp" />
+    <PackageReference Include="OpenTelemetry.Api" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+  </ItemGroup>
+  <!-- Serilog.*/OpenTelemetry.* migraram para o ChinaMarket.Core (spec 00-07) e chegam transitivos. -->
+</Project>

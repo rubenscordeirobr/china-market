@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>ChinaMarket.Scraping.Core</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ChinaMarket.Core\ChinaMarket.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="OpenTelemetry.Api" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+    <PackageReference Include="Polly" />
+    <PackageReference Include="StackExchange.Redis" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Os JSONs de seletores viajam com o binário e a imagem Docker (spec 01-01, tarefa 1) -->
+    <None Update="Selectors\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Perfis de fingerprint copiados para o output (spec 01-02, tarefa 3) -->
+    <None Update="Fingerprints\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

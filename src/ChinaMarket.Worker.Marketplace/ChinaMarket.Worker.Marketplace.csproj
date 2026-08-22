@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ChinaMarket.Worker.Marketplace</RootNamespace>
+    <UserSecretsId>dotnet-ChinaMarket.Worker.Marketplace-88025348-aeee-4d31-bc22-186851efb71e</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenTelemetry.Api" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ChinaMarket.Scraping.Core\ChinaMarket.Scraping.Core.csproj" />
+  </ItemGroup>
+  <!-- Serilog.*/OpenTelemetry.* migraram para o ChinaMarket.Core (spec 00-07) e chegam transitivos. -->
+</Project>

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>ChinaMarket.UnitTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ChinaMarket.Core\ChinaMarket.Core.csproj" />
+    <ProjectReference Include="..\..\src\ChinaMarket.Matching\ChinaMarket.Matching.csproj" />
+    <ProjectReference Include="..\..\src\ChinaMarket.Web\ChinaMarket.Web.csproj" />
+    <!-- Consumers placeholder testados pelo TestHarness do MassTransit (spec 00-06) -->
+    <ProjectReference Include="..\..\src\ChinaMarket.Worker.Supplier\ChinaMarket.Worker.Supplier.csproj" />
+    <ProjectReference Include="..\..\src\ChinaMarket.Worker.Marketplace\ChinaMarket.Worker.Marketplace.csproj" />
+    <ProjectReference Include="..\..\src\ChinaMarket.Worker.Purchase\ChinaMarket.Worker.Purchase.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenTelemetry.Api" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="Testcontainers.Redis" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="bunit" />
+    <PackageReference Include="coverlet.collector" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChinaMarket.Core/ChinaMarket.Core.csproj" />
+    <Project Path="src/ChinaMarket.Matching/ChinaMarket.Matching.csproj" />
+    <Project Path="src/ChinaMarket.Scraping.Core/ChinaMarket.Scraping.Core.csproj" />
+    <Project Path="src/ChinaMarket.Web/ChinaMarket.Web.csproj" />
+    <Project Path="src/ChinaMarket.Worker.Marketplace/ChinaMarket.Worker.Marketplace.csproj" />
+    <Project Path="src/ChinaMarket.Worker.Purchase/ChinaMarket.Worker.Purchase.csproj" />
+    <Project Path="src/ChinaMarket.Worker.Supplier/ChinaMarket.Worker.Supplier.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ChinaMarket.ScraperTests/ChinaMarket.ScraperTests.csproj" />
+    <Project Path="tests/ChinaMarket.UnitTests/ChinaMarket.UnitTests.csproj" />
+  </Folder>
+</Solution>
