@@ -1,0 +1,159 @@
+@page "/catalogo"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = Policies.CanReviewMatch)]
+@using System.Globalization
+@using ChinaMarket.Core.Enums
+@using ChinaMarket.Web.Services.Catalog
+@inject ICatalogService Catalog
+@inject NavigationManager Nav
+
+<PageTitle>ChinaMarket — Catálogo de Fornecedores</PageTitle>
+<MudText Typo="Typo.h5" Class="mb-2">Catálogo de Fornecedores</MudText>
+
+<MudPaper Class="pa-3 mb-3" Elevation="1">
+  <MudGrid Spacing="2">
+    <MudItem xs="12" md="3">
+      <MudTextField T="string" @bind-Value="_text" Label="Buscar título / id" Immediate="true" DebounceInterval="400"
+                    OnDebounceIntervalElapsed="ReloadAsync" Clearable="true"
+                    Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" data-testid="catalog-search" />
+    </MudItem>
+    <MudItem xs="6" md="2">
+      <MudSelect T="PlatformCode?" @bind-Value="_platform" @bind-Value:after="ReloadAsync" Label="Plataforma" Clearable="true">
+        <MudSelectItem T="PlatformCode?" Value="PlatformCode.Rakumart">Rakumart</MudSelectItem>
+        <MudSelectItem T="PlatformCode?" Value="PlatformCode.AliExpress">AliExpress</MudSelectItem>
+      </MudSelect>
+    </MudItem>
+    <MudItem xs="6" md="2">
+      <MudSelect T="int?" @bind-Value="_categoryId" @bind-Value:after="ReloadAsync" Label="Categoria" Clearable="true">
+        @foreach (var c in _categories)
+        {
+          <MudSelectItem T="int?" Value="c.Id">@c.Name</MudSelectItem>
+        }
+      </MudSelect>
+    </MudItem>
+    <MudItem xs="6" md="2">
+      <MudSelect T="ProductStatus?" @bind-Value="_status" @bind-Value:after="ReloadAsync" Label="Status" Clearable="true">
+        @foreach (var s in Enum.GetValues<ProductStatus>())
+        {
+          <MudSelectItem T="ProductStatus?" Value="s">@s</MudSelectItem>
+        }
+      </MudSelect>
+    </MudItem>
+    <MudItem xs="6" md="2">
+      <MudNumericField T="decimal?" @bind-Value="_maxPriceBrl" Label="Preço máx. (R$)" Format="N2" Culture="@PtBr" OnBlur="ReloadAsync" />
+    </MudItem>
+    <MudItem xs="12" md="1">
+      <MudSwitch T="bool" @bind-Value="_onlyWeight" @bind-Value:after="ReloadAsync" Label="Com peso" Color="Color.Primary" />
+    </MudItem>
+  </MudGrid>
+</MudPaper>
+
+<MudDataGrid @ref="_grid" T="SupplierProductRow" ServerData="LoadAsync" SortMode="SortMode.Single" RowsPerPage="25"
+             Dense="true" Hover="true" Striped="true" RowClick="@(e => Nav.NavigateTo($"/catalogo/{e.Item.Id}"))">
+  <Columns>
+    <TemplateColumn Title="" Sortable="false" CellStyle="width:64px">
+      <CellTemplate>
+        @if (!string.IsNullOrEmpty(context.Item.ImageUrl))
+        {
+          <MudImage Src="@context.Item.ImageUrl" Width="48" Height="48" ObjectFit="ObjectFit.Cover" Class="rounded" />
+        }
+        else
+        {
+          <MudIcon Icon="@Icons.Material.Filled.Image" Color="Color.Default" />
+        }
+      </CellTemplate>
+    </TemplateColumn>
+    <TemplateColumn Title="Plataforma" Sortable="false">
+      <CellTemplate><PlatformChip Code="context.Item.Platform" /></CellTemplate>
+    </TemplateColumn>
+    <PropertyColumn Property="x => x.Title" Title="Título">
+      <CellTemplate>
+        <MudText Typo="Typo.body2" Style="max-width:420px" Class="text-truncate" title="@context.Item.Title">@context.Item.Title</MudText>
+      </CellTemplate>
+    </PropertyColumn>
+    <PropertyColumn Property="x => x.Category" Title="Categoria" Sortable="false" />
+    <PropertyColumn Property="x => x.PriceBrl" Title="Preço">
+      <CellTemplate>
+        <MudStack Spacing="0">
+          @if (context.Item.PriceBrl is null or 0)
+          {
+            <MudTooltip Text="Sem cotação de câmbio disponível"><MudText Typo="Typo.body2"><b>—</b></MudText></MudTooltip>
+          }
+          else
+          {
+            <MudText Typo="Typo.body2"><b>@FormatBrl(context.Item.PriceBrl)</b></MudText>
+          }
+          <MudText Typo="Typo.caption">@FormatOrig(context.Item.PriceOrig) @context.Item.Currency</MudText>
+        </MudStack>
+      </CellTemplate>
+    </PropertyColumn>
+    <TemplateColumn Title="Δ 7d" Sortable="false">
+      <CellTemplate>
+        @if (context.Item.PriceChange7dPct is { } d)
+        {
+          <MudChip T="string" Size="Size.Small" Color="@(d > 0 ? Color.Error : d < 0 ? Color.Success : Color.Default)">@FormatDelta(d)</MudChip>
+        }
+      </CellTemplate>
+    </TemplateColumn>
+    <PropertyColumn Property="x => x.Moq" Title="MOQ" />
+    <PropertyColumn Property="x => x.WeightKg" Title="Peso (kg)" Format="N3" Sortable="false" />
+    <PropertyColumn Property="x => x.VariantCount" Title="Var." Sortable="false" />
+    <TemplateColumn Title="Vendedor" Sortable="false">
+      <CellTemplate>
+        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+          <MudText Typo="Typo.caption">@context.Item.SellerName</MudText>
+          @if (context.Item.SellerRating is { } r)
+          {
+            <MudRating ReadOnly="true" SelectedValue="(int)Math.Round(r)" Size="Size.Small" />
+          }
+        </MudStack>
+      </CellTemplate>
+    </TemplateColumn>
+    <TemplateColumn Title="Status" Sortable="false">
+      <CellTemplate>
+        <MudChip T="string" Size="Size.Small" Color="@(context.Item.Status == ProductStatus.Active ? Color.Success : Color.Warning)">@context.Item.Status</MudChip>
+      </CellTemplate>
+    </TemplateColumn>
+    <PropertyColumn Property="x => x.LastScrapedAt" Title="Coletado" Format="dd/MM HH:mm" />
+  </Columns>
+  <PagerContent><MudDataGridPager T="SupplierProductRow" PageSizeOptions="new[] { 25, 50, 100 }" /></PagerContent>
+  <NoRecordsContent>
+    <MudAlert Severity="Severity.Info">
+      Nenhum produto coletado com esses filtros. Dispare um scrape em <MudLink Href="operacoes">Operações</MudLink>.
+    </MudAlert>
+  </NoRecordsContent>
+</MudDataGrid>
+
+@code {
+    private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
+
+    private MudDataGrid<SupplierProductRow>? _grid;
+    private string? _text;
+    private PlatformCode? _platform;
+    private int? _categoryId;
+    private ProductStatus? _status;
+    private decimal? _maxPriceBrl;
+    private bool _onlyWeight;
+    private IReadOnlyList<CategoryOption> _categories = [];
+
+    protected override async Task OnInitializedAsync() =>
+        _categories = await Catalog.GetCategoriesAsync();
+
+    // ServerData (§6.1): o grid entrega GridState e recebe GridData — filtros/ordenação/página no serviço.
+    private async Task<GridData<SupplierProductRow>> LoadAsync(GridState<SupplierProductRow> state)
+    {
+        var sort = state.SortDefinitions.FirstOrDefault();
+        var filter = new CatalogFilter(_platform, _categoryId, null, _status, _text, null, _maxPriceBrl, null, _onlyWeight);
+        var result = await Catalog.SearchAsync(filter, state.Page, state.PageSize, sort?.SortBy, sort?.Descending ?? true, CancellationToken.None);
+        return new GridData<SupplierProductRow> { Items = result.Items, TotalItems = result.Total };
+    }
+
+    private Task ReloadAsync() => _grid?.ReloadServerData() ?? Task.CompletedTask;
+
+    private static string FormatBrl(decimal? value) =>
+        value is null or 0 ? "—" : value.Value.ToString("C2", PtBr);
+
+    private static string FormatOrig(decimal value) => value.ToString("N2", PtBr);
+
+    private static string FormatDelta(decimal value) => value.ToString("+0.0;-0.0;0", PtBr) + "%";
+}

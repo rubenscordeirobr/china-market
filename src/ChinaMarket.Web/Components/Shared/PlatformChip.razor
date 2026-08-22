@@ -1,0 +1,20 @@
+@using ChinaMarket.Core.Enums
+
+@* Chip padronizado de plataforma (spec 01-06) — reutilizado no catálogo e nas fases 02/04. *@
+<MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="@ChipColor">@Label</MudChip>
+
+@code {
+    /// <summary>Plataforma exibida.</summary>
+    [Parameter, EditorRequired] public PlatformCode Code { get; set; }
+
+    private Color ChipColor => Code switch
+    {
+        PlatformCode.Rakumart => Color.Secondary,
+        PlatformCode.AliExpress => Color.Error,
+        PlatformCode.MercadoLivre => Color.Warning,
+        PlatformCode.Shopee => Color.Tertiary,
+        _ => Color.Default,
+    };
+
+    private string Label => Code == PlatformCode.MercadoLivre ? "Mercado Livre" : Code.ToString();
+}

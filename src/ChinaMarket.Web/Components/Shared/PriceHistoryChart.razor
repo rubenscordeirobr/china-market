@@ -1,0 +1,96 @@
+@using ApexCharts
+@using ChinaMarket.Core.Enums
+@using ChinaMarket.Web.Services.Catalog
+@inject ICatalogService Catalog
+
+@* Gráfico de histórico de preço (spec 01-06): série na moeda original + série BRL quando a moeda
+   não é BRL; a 2ª série externa (Secondary) é o gancho das fases 02/04 (marketplace). *@
+<MudPaper Class="pa-2" Elevation="0">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
+        <MudText Typo="Typo.subtitle2">Histórico de preço</MudText>
+        <MudSpacer />
+        <MudToggleGroup T="int" @bind-Value="_days" @bind-Value:after="ReloadAsync">
+            <MudToggleItem T="int" Value="7">7d</MudToggleItem>
+            <MudToggleItem T="int" Value="30">30d</MudToggleItem>
+            <MudToggleItem T="int" Value="90">90d</MudToggleItem>
+        </MudToggleGroup>
+    </MudStack>
+    @if (_points.Count == 0)
+    {
+        <MudAlert Severity="Severity.Info" Dense="true">Sem histórico no período.</MudAlert>
+    }
+    else
+    {
+        @* @key recria o chart na troca de período/tema — sem UpdateSeriesAsync em loop (riscos do spec) *@
+        <ApexChart TItem="PricePoint" Title="" Options="_options" Height="280" @key="@($"{_days}-{IsDark}")">
+            <ApexPointSeries TItem="PricePoint" Items="_points" Name="@($"Preço ({Currency})")" SeriesType="SeriesType.Line"
+                             XValue="@(p => p.Bucket.LocalDateTime)" YValue="@(p => p.Avg)" />
+            @if (Currency != Currency.BRL)
+            {
+                <ApexPointSeries TItem="PricePoint" Items="_points" Name="Preço (BRL, câmbio da captura)" SeriesType="SeriesType.Line"
+                                 XValue="@(p => p.Bucket.LocalDateTime)" YValue="@(p => p.AvgBrl ?? 0)" />
+            }
+            @if (Secondary is not null)
+            {
+                <ApexPointSeries TItem="PricePoint" Items="Secondary" Name="@SecondaryName" SeriesType="SeriesType.Line"
+                                 XValue="@(p => p.Bucket.LocalDateTime)" YValue="@(p => p.Avg)" />
+            }
+        </ApexChart>
+    }
+</MudPaper>
+
+@code {
+    /// <summary>Tipo da entidade da série (<c>SupplierProduct</c> aqui; <c>MarketplaceListing</c> na fase 02).</summary>
+    [Parameter, EditorRequired] public PriceEntityType EntityType { get; set; }
+
+    /// <summary>Id da entidade.</summary>
+    [Parameter, EditorRequired] public long EntityId { get; set; }
+
+    /// <summary>Moeda original da série principal (BRL suprime a série convertida).</summary>
+    [Parameter] public Currency Currency { get; set; } = Currency.CNY;
+
+    /// <summary>Série adicional (fase 02/04: preço no marketplace).</summary>
+    [Parameter] public IReadOnlyList<PricePoint>? Secondary { get; set; }
+
+    /// <summary>Nome da série adicional.</summary>
+    [Parameter] public string SecondaryName { get; set; } = "Marketplace";
+
+    /// <summary>Tema atual (cascata do <c>MainLayout</c>) — o chart segue claro/escuro.</summary>
+    [CascadingParameter(Name = "IsDark")] public bool IsDark { get; set; }
+
+    private int _days = 30;
+    private long _loadedId = -1;
+    private int _loadedDays = -1;
+    private IReadOnlyList<PricePoint> _points = [];
+    private ApexChartOptions<PricePoint> _options = NewOptions(false);
+
+    private static ApexChartOptions<PricePoint> NewOptions(bool dark) => new()
+    {
+        Chart = new Chart
+        {
+            Toolbar = new Toolbar { Show = false },
+            Zoom = new Zoom { Enabled = false },
+            Animations = new Animations { Enabled = false },
+        },
+        Stroke = new Stroke { Curve = Curve.Smooth, Width = 2 },
+        Xaxis = new XAxis { Type = XAxisType.Datetime, Labels = new XAxisLabels { DatetimeUTC = false } },
+        Tooltip = new Tooltip { X = new TooltipX { Format = "dd/MM HH:mm" } },
+        Theme = new Theme { Mode = dark ? Mode.Dark : Mode.Light },
+    };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _options = NewOptions(IsDark);
+        if (_loadedId != EntityId || _loadedDays != _days)
+            await LoadAsync();
+    }
+
+    private Task ReloadAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _points = await Catalog.GetPriceHistoryAsync(EntityType, EntityId, _days, CancellationToken.None);
+        _loadedId = EntityId;
+        _loadedDays = _days;
+    }
+}

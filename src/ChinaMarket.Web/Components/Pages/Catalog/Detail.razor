@@ -1,0 +1,207 @@
+@page "/catalogo/{Id:long}"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = Policies.CanReviewMatch)]
+@using System.Globalization
+@using System.Text.Json
+@using ChinaMarket.Core.Enums
+@using ChinaMarket.Web.Services.Catalog
+@inject ICatalogService Catalog
+
+<PageTitle>ChinaMarket — Catálogo — Detalhe</PageTitle>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
+    <MudIconButton Icon="@Icons.Material.Filled.ArrowBack" Href="catalogo" title="Voltar ao catálogo" />
+    <MudText Typo="Typo.h5">Detalhe do produto</MudText>
+</MudStack>
+
+@if (!_loaded)
+{
+    <MudProgressCircular Indeterminate="true" />
+}
+else if (_detail is null)
+{
+    <MudAlert Severity="Severity.Warning">Produto @Id não encontrado. <MudLink Href="catalogo">Voltar ao catálogo</MudLink>.</MudAlert>
+}
+else
+{
+    <MudGrid Spacing="3">
+        <MudItem xs="12" md="4">
+            @if (_detail.Images.Count > 0)
+            {
+                <MudCarousel TData="string" ItemsSource="_detail.Images" Style="height:320px"
+                             ShowArrows="true" ShowBullets="true" AutoCycle="false">
+                    <ItemTemplate>
+                        <MudImage Src="@context" ObjectFit="ObjectFit.Contain" Style="width:100%;height:100%" />
+                    </ItemTemplate>
+                </MudCarousel>
+            }
+            else
+            {
+                <MudPaper Class="d-flex align-center justify-center" Style="height:320px" Elevation="0">
+                    <MudIcon Icon="@Icons.Material.Filled.Image" Size="Size.Large" Color="Color.Default" />
+                </MudPaper>
+            }
+        </MudItem>
+        <MudItem xs="12" md="8">
+            <MudStack Spacing="2">
+                <MudText Typo="Typo.h6">@_detail.Title</MudText>
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                    <PlatformChip Code="_detail.Platform" />
+                    @if (_detail.Category is not null)
+                    {
+                        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@_detail.Category</MudChip>
+                    }
+                    <MudChip T="string" Size="Size.Small" Color="@(_detail.Status == ProductStatus.Active ? Color.Success : Color.Warning)">@_detail.Status</MudChip>
+                </MudStack>
+                <MudText Typo="Typo.h5">@FormatMoney(_detail.PriceOrig) @_detail.Currency</MudText>
+                <MudSimpleTable Dense="true" Elevation="0">
+                    <tbody>
+                        <tr><td>MOQ</td><td>@_detail.Moq</td></tr>
+                        <tr><td>Peso</td><td>@(_detail.WeightKg is { } w ? $"{FormatMoney(w)} kg" : "—")</td></tr>
+                        <tr><td>Frete estimado (BRL)</td><td>@(_detail.ShippingEstimateBrl is { } f ? FormatBrl(f) : "—")</td></tr>
+                        <tr><td>Coletado em</td><td>@FormatInstant(_detail.LastScrapedAt)</td></tr>
+                        <tr><td>Título normalizado</td><td><MudText Typo="Typo.caption">@_detail.TitleNormalized</MudText></td></tr>
+                    </tbody>
+                </MudSimpleTable>
+                <MudStack Row="true" Spacing="2">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.OpenInNew"
+                               Href="@_detail.Url" Target="_blank">Ver no site</MudButton>
+                    <MudTooltip Text="Coleta sob demanda chega na fase 06">
+                        <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Refresh"
+                                   Disabled="true">Coletar agora</MudButton>
+                    </MudTooltip>
+                </MudStack>
+            </MudStack>
+        </MudItem>
+    </MudGrid>
+
+    <MudTabs Elevation="1" Rounded="true" Class="mt-4" ApplyEffectsToContainer="true" PanelClass="pa-3">
+        <MudTabPanel Text="Variações">
+            @if (_detail.Variants.Count == 0)
+            {
+                <MudAlert Severity="Severity.Info" Dense="true">Nenhuma variação coletada.</MudAlert>
+            }
+            else
+            {
+                <MudTable T="VariantRow" Items="_detail.Variants" Dense="true" Hover="true">
+                    <HeaderContent>
+                        <MudTh>SKU</MudTh>
+                        <MudTh>Opções</MudTh>
+                        <MudTh>Preço</MudTh>
+                        <MudTh>Estoque</MudTh>
+                        <MudTh>Seletor</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd DataLabel="SKU">@(context.Sku ?? "—")</MudTd>
+                        <MudTd DataLabel="Opções">
+                            @foreach (var opt in context.Options)
+                            {
+                                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@opt.Key: @opt.Value</MudChip>
+                            }
+                        </MudTd>
+                        <MudTd DataLabel="Preço">@(context.PriceOrig is { } vp ? $"{FormatMoney(vp)} {_detail.Currency}" : "—")</MudTd>
+                        <MudTd DataLabel="Estoque">@(context.Stock?.ToString(PtBr) ?? "—")</MudTd>
+                        <MudTd DataLabel="Seletor"><MudText Typo="Typo.caption">@context.SelectorHint</MudText></MudTd>
+                    </RowTemplate>
+                </MudTable>
+            }
+        </MudTabPanel>
+        <MudTabPanel Text="Histórico">
+            <PriceHistoryChart EntityType="PriceEntityType.SupplierProduct" EntityId="_detail.Id" Currency="_detail.Currency" />
+        </MudTabPanel>
+        <MudTabPanel Text="Atributos">
+            @if (_detail.Attributes.ValueKind != JsonValueKind.Object || !_detail.Attributes.EnumerateObject().Any())
+            {
+                <MudAlert Severity="Severity.Info" Dense="true">Nenhum atributo coletado.</MudAlert>
+            }
+            else
+            {
+                <MudSimpleTable Dense="true" Hover="true">
+                    <thead><tr><th>Atributo</th><th>Valor</th></tr></thead>
+                    <tbody>
+                        @foreach (var prop in _detail.Attributes.EnumerateObject().Where(p => p.Name is not "images" and not "priceTiers"))
+                        {
+                            <tr><td>@prop.Name</td><td>@AttrValue(prop.Value)</td></tr>
+                        }
+                    </tbody>
+                </MudSimpleTable>
+                @if (_detail.Attributes.TryGetProperty("priceTiers", out var tiers) && tiers.ValueKind == JsonValueKind.Array)
+                {
+                    <MudText Typo="Typo.subtitle2" Class="mt-3 mb-1">Faixas de preço</MudText>
+                    <MudSimpleTable Dense="true">
+                        <tbody>
+                            @foreach (var tier in tiers.EnumerateArray())
+                            {
+                                <tr><td>@TierLabel(tier)</td></tr>
+                            }
+                        </tbody>
+                    </MudSimpleTable>
+                }
+            }
+        </MudTabPanel>
+        <MudTabPanel Text="Vendedor">
+            @if (_detail.Seller is null)
+            {
+                <MudAlert Severity="Severity.Info" Dense="true">Vendedor não coletado.</MudAlert>
+            }
+            else
+            {
+                <MudStack Spacing="2">
+                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                        <MudText Typo="Typo.h6">@(_detail.Seller.Name ?? _detail.Seller.ExternalId)</MudText>
+                        @if (_detail.Seller.Rating is { } rating)
+                        {
+                            <MudRating ReadOnly="true" SelectedValue="(int)Math.Round(rating)" />
+                            <MudText Typo="Typo.body2">@FormatMoney(rating)</MudText>
+                        }
+                    </MudStack>
+                    <MudSimpleTable Dense="true" Elevation="0">
+                        <tbody>
+                            <tr><td>Id externo</td><td>@_detail.Seller.ExternalId</td></tr>
+                            <tr><td>Avaliações</td><td>@_detail.Seller.ReviewsCount.ToString(PtBr)</td></tr>
+                            <tr><td>Vendas</td><td>@_detail.Seller.SalesCount.ToString(PtBr)</td></tr>
+                            <tr><td>Score composto</td><td>@(_detail.Seller.Score is { } sc ? FormatMoney(sc) : "—")</td></tr>
+                        </tbody>
+                    </MudSimpleTable>
+                </MudStack>
+            }
+        </MudTabPanel>
+    </MudTabs>
+}
+
+@code {
+    private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
+
+    /// <summary>Id do <c>supplier_product</c> (rota).</summary>
+    [Parameter] public long Id { get; set; }
+
+    private bool _loaded;
+    private SupplierProductDetail? _detail;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_detail?.Id == Id)
+            return;
+        _loaded = false;
+        _detail = await Catalog.GetDetailAsync(Id);
+        _loaded = true;
+    }
+
+    private static string FormatMoney(decimal value) => value.ToString("N2", PtBr);
+
+    private static string FormatBrl(decimal value) => value.ToString("C2", PtBr);
+
+    private static string FormatInstant(DateTimeOffset? instant) =>
+        instant?.ToLocalTime().ToString("dd/MM/yyyy HH:mm", PtBr) ?? "—";
+
+    private static string AttrValue(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.String => value.GetString() ?? string.Empty,
+        JsonValueKind.Null or JsonValueKind.Undefined => "—",
+        _ => value.GetRawText(),
+    };
+
+    private static string TierLabel(JsonElement tier) => tier.ValueKind == JsonValueKind.Object
+        ? string.Join(" · ", tier.EnumerateObject().Select(p => $"{p.Name}: {AttrValue(p.Value)}"))
+        : AttrValue(tier);
+}
