@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SelectorProbe</RootNamespace>
+    <!-- Ferramenta interna de linha de comando; sem docs XML -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ChinaMarket.Scraping.Core\ChinaMarket.Scraping.Core.csproj" />
+  </ItemGroup>
+</Project>
