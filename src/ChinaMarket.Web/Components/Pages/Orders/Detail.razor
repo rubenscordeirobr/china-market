@@ -1,0 +1,9 @@
+@page "/pedidos/{Id:guid}"
+@rendermode InteractiveServer
+<PageTitle>ChinaMarket — Pedido</PageTitle>
+<MudText Typo="Typo.h5" Class="mb-4">Pedido @Id</MudText>
+<MudAlert Severity="Severity.Info">Disponível na fase 05 — eventos, screenshots e ações do pedido em tempo real.</MudAlert>
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+}

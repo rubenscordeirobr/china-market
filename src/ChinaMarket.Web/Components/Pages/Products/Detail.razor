@@ -1,0 +1,9 @@
+@page "/produtos/{Id:long}"
+@rendermode InteractiveServer
+<PageTitle>ChinaMarket — Produto @Id</PageTitle>
+<MudText Typo="Typo.h5" Class="mb-4">Detalhe do produto #@Id</MudText>
+<MudAlert Severity="Severity.Info">Disponível na fase 04 — histórico de preço, anúncios correlatos e confirmação de match.</MudAlert>
+
+@code {
+    [Parameter] public long Id { get; set; }
+}
