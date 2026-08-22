@@ -1,0 +1,47 @@
+name: Smoke (sites reais)
+# Diário 06:00 BRT (09:00 UTC) + manual. Informativo: NÃO bloqueia PRs (workflow separado do CI).
+# Abre 1 página por site, conta os seletores `required` do JSON versionado e sobe o relatório de
+# drift (test-results/drift-{site}-{page}.md + screenshot). A fase 06 liga o alerta via Hangfire.
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props') }}
+      - run: dotnet restore --locked-mode || dotnet restore
+      - run: dotnet build tests/ChinaMarket.ScraperTests -c Release --no-restore -warnaserror
+      - name: Instalar Chromium do Playwright
+        run: pwsh tests/ChinaMarket.ScraperTests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+      - name: Smoke gated (SCRAPER_SMOKE=1)
+        run: >-
+          dotnet test tests/ChinaMarket.ScraperTests -c Release --no-build
+          --logger "trx;LogFileName=smoke.trx"
+          --filter "Category=Smoke"
+        env:
+          SCRAPER_SMOKE: "1"
+          # Proxies residenciais (fase 01-02) entram por segredos quando SMOKE_USE_SESSIONS=1:
+          # PROXY_URL: ${{ secrets.SMOKE_PROXY_URL }}
+      - name: Publicar relatório de drift
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-report
+          path: |
+            **/test-results/**
+            **/TestResults/*.trx
+          if-no-files-found: warn

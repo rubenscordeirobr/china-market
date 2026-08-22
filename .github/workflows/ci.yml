@@ -1,0 +1,198 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
+
+jobs:
+  # Checagens baratas que reprovam rápido (sem build)
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar versão Playwright pacote == imagem
+        run: |
+          PKG=$(grep -oP 'Include="Microsoft.Playwright" Version="\K[0-9.]+' Directory.Packages.props)
+          IMG=$(grep -oP 'playwright/dotnet:v\K[0-9.]+' src/Worker.Dockerfile)
+          [ "$PKG" = "$IMG" ] || { echo "Playwright pacote ($PKG) != imagem ($IMG)"; exit 1; }
+      - name: Checagens arquiteturais
+        run: |
+          ! grep -rn --include=*.razor "@inject AppDbContext" src/ChinaMarket.Web || { echo "Componente injeta AppDbContext"; exit 1; }
+          ! grep -rln --include=*.cs "class .*Repository" src/ || { echo "Repository encontrado"; exit 1; }
+          ! grep -rn --include=appsettings*.json -iE '"(password|apikey|secret)"\s*:\s*"[^"]+"' src/ || { echo "Segredo em appsettings"; exit 1; }
+
+  # Build + testes unitários (services do runner para Postgres/Redis/RabbitMQ)
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: timescale/timescaledb-ha:pg17
+        env: { POSTGRES_USER: test, POSTGRES_PASSWORD: test, POSTGRES_DB: chinamarket_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U test" --health-interval 5s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+      rabbitmq:
+        image: rabbitmq:3.13-management-alpine
+        ports: ["5672:5672", "15672:15672"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props') }}
+      - run: dotnet restore --locked-mode || dotnet restore
+      - run: dotnet build -c Release --no-restore -warnaserror
+      - name: Testes unitários
+        run: dotnet test tests/ChinaMarket.UnitTests -c Release --no-build --logger "trx;LogFileName=unit.trx" --filter "Category!=Live"
+        env:
+          ConnectionStrings__Postgres: "Host=localhost;Database=chinamarket_test;Username=test;Password=test"
+          ConnectionStrings__Redis: "localhost:6379"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-results-unit, path: "**/TestResults/*.trx" }
+
+  # Fixtures offline: parsers, núcleo de scraping (meta-testes do manifesto) e mensageria
+  scraper-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props') }}
+      - run: dotnet restore --locked-mode || dotnet restore
+      - run: dotnet build tests/ChinaMarket.ScraperTests -c Release --no-restore -warnaserror
+      - name: Scraper offline (Parser|ScrapingCore|Messaging)
+        run: >-
+          dotnet test tests/ChinaMarket.ScraperTests -c Release --no-build
+          --logger "trx;LogFileName=scraper-offline.trx"
+          --filter "Category=Parser|Category=ScrapingCore|Category=Messaging"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-results-scraper-offline, path: "**/TestResults/*.trx" }
+
+  # Browser (Chromium) + sessões; roda FORA do container Playwright para o Testcontainers usar o
+  # Docker nativo do runner (recomendação do spec 01-07 — evita docker-in-docker)
+  scraper-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props') }}
+      - run: dotnet restore --locked-mode || dotnet restore
+      - run: dotnet build tests/ChinaMarket.ScraperTests -c Release --no-restore -warnaserror
+      - name: Instalar Chromium do Playwright
+        run: pwsh tests/ChinaMarket.ScraperTests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+      - name: Scraper browser (Browser|Sessions) + cobertura
+        run: >-
+          dotnet test tests/ChinaMarket.ScraperTests -c Release --no-build
+          --logger "trx;LogFileName=scraper-browser.trx"
+          --collect:"XPlat Code Coverage"
+          --filter "Category=Browser|Category=Sessions|Category=Parser|Category=ScrapingCore|Category=Messaging"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-results-scraper-browser, path: "**/TestResults/**" }
+
+  # Dados + pipeline + integração ponta a ponta (Testcontainers no Docker do runner)
+  scraper-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { global-json-file: global.json }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props') }}
+      - run: dotnet restore --locked-mode || dotnet restore
+      - run: dotnet build tests/ChinaMarket.ScraperTests -c Release --no-restore -warnaserror
+      - name: Scraper data (Data|Pipeline|Integration) + cobertura
+        run: >-
+          dotnet test tests/ChinaMarket.ScraperTests -c Release --no-build
+          --logger "trx;LogFileName=scraper-data.trx"
+          --collect:"XPlat Code Coverage"
+          --filter "Category=Data|Category=Pipeline|Category=Integration"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-results-scraper-data, path: "**/TestResults/**" }
+
+  # Une a cobertura dos dois jobs de scraper (linha a linha) e exige ≥ 80% no Scraping.Core
+  coverage-gate:
+    needs: [scraper-browser, scraper-data]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: test-results-scraper-*
+          path: coverage
+      - name: Gate de cobertura ≥ 80% em ChinaMarket.Scraping.Core
+        run: |
+          python3 - <<'EOF'
+          import glob, sys, xml.etree.ElementTree as ET
+          lines = {}   # (arquivo, linha) -> coberta em ALGUM job (união, sem dupla contagem)
+          for f in glob.glob('coverage/**/coverage.cobertura.xml', recursive=True):
+              for pkg in ET.parse(f).getroot().iter('package'):
+                  if pkg.get('name') != 'ChinaMarket.Scraping.Core':
+                      continue
+                  for cls in pkg.iter('class'):
+                      fname = cls.get('filename')
+                      for line in cls.iter('line'):
+                          key = (fname, line.get('number'))
+                          lines[key] = lines.get(key, False) or int(line.get('hits', '0')) > 0
+          if not lines:
+              sys.exit('nenhuma cobertura de ChinaMarket.Scraping.Core encontrada')
+          covered = sum(lines.values())
+          pct = 100.0 * covered / len(lines)
+          print(f'Cobertura ChinaMarket.Scraping.Core: {pct:.1f}% ({covered}/{len(lines)} linhas)')
+          sys.exit(0 if pct >= 80.0 else f'cobertura {pct:.1f}% < 80%')
+          EOF
+
+  docker-build:
+    needs: [checks, unit, scraper-offline, scraper-browser, scraper-data, coverage-gate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - { name: web,                dockerfile: src/ChinaMarket.Web/Dockerfile, args: "" }
+          - { name: worker-supplier,    dockerfile: src/Worker.Dockerfile, args: "WORKER=Supplier" }
+          - { name: worker-marketplace, dockerfile: src/Worker.Dockerfile, args: "WORKER=Marketplace" }
+          - { name: worker-purchase,    dockerfile: src/Worker.Dockerfile, args: "WORKER=Purchase" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          build-args: ${{ matrix.args }}
+          push: false
+          tags: chinamarket/${{ matrix.name }}:ci
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,scope=${{ matrix.name }},mode=max
