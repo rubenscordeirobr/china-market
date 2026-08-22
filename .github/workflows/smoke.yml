@@ -38,7 +38,7 @@ jobs:
           # PROXY_URL: ${{ secrets.SMOKE_PROXY_URL }}
       - name: Publicar relatório de drift
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: drift-report
           path: |
