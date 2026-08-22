@@ -1,0 +1,38 @@
+{
+  "$schema": "./SelectorSchema.json",
+  "site": "aliexpress",
+  "version": "2026-08-21.1",
+  "baseUrl": "https://pt.aliexpress.com",
+  "pages": {
+    "search": {
+      "url": "/w/wholesale-{keywordSlug}.html?page={page}&g=y&SortType=total_tranpro_desc",
+      "selectors": {
+        "resultCard": { "css": "[data-product-id], div[class*='search-item-card'], a[class*='search-card-item']", "required": true, "note": "HIPÓTESE; usado só como sanidade — dados vêm do JSON" },
+        "nextPage": { "role": "link", "name": "Próximo", "required": false },
+        "cookieOk": { "role": "button", "name": "Aceitar", "required": false },
+        "closeCouponPopup": { "css": "[class*='pop-close'], button[aria-label='Fechar']", "required": false }
+      },
+      "intercept": { "urlGlob": "**/fn/search-pc/index*", "required": false, "jsonPath": "$.mods.itemList.content", "note": "HIPÓTESE — validar dia 1" },
+      "embedded": { "globals": ["_dida_config_._init_data_.data.data.root.fields.mods.itemList.content", "runParams.mods.itemList.content", "__AER_DATA__"], "note": "HIPÓTESE — ordem de tentativa" }
+    },
+    "product": {
+      "url": "/item/{externalId}.html",
+      "selectors": {
+        "title": { "css": "h1[data-pl='product-title'], h1", "required": true },
+        "price": { "css": "[class*='price--currentPriceText'], .product-price-value", "required": false, "note": "fallback; preferir JSON" },
+        "shipsFromGroup": { "text": "Enviar de", "required": false, "note": "grupo de SKU 'Enviar de' (China/Brasil)" },
+        "skuItem": { "css": "[data-sku-col], div[class*='sku-item--']", "required": false },
+        "skuSelected": { "css": "[class*='sku-item--selected']", "required": false },
+        "soldCount": { "text": "vendido", "required": false },
+        "storeName": { "css": "[data-pl='store-name'], a[class*='store-header--storeName']", "required": false },
+        "storeLink": { "css": "a[href*='/store/']", "attr": "href", "required": false },
+        "storeRating": { "css": "[class*='store-header--rating'], [data-pl='store-rating']", "required": false },
+        "shipping": { "text": "Frete", "required": false },
+        "captchaFrame": { "css": "iframe[src*='punish'], #baxia-dialog, .baxia-dialog-content, #nc_1_n1z", "required": false },
+        "captchaSlider": { "css": "#nc_1_n1z, .nc_iconfont.btn_slide, span[class*='slider']", "required": false }
+      },
+      "intercept": { "urlGlob": "**/mtop.aliexpress.pdp.pc.query*", "required": false, "jsonPath": "$.data.result", "note": "HIPÓTESE: chamada ao trocar SKU/ships-from" },
+      "embedded": { "globals": ["_d_c_.DCData", "runParams.data", "__AER_DATA__", "_dida_config_._init_data_.data.data.root.fields"], "note": "HIPÓTESE — 1ª que existir" }
+    }
+  }
+}
