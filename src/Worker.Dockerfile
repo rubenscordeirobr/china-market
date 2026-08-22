@@ -16,7 +16,7 @@ RUN --mount=type=cache,target=/root/.nuget/packages \
     dotnet publish src/ChinaMarket.Worker.${WORKER}/ChinaMarket.Worker.${WORKER}.csproj -c Release -o /app/publish --no-restore
 
 # Imagem oficial com Chromium/Firefox/WebKit + deps do SO; versão DEVE casar com Microsoft.Playwright no CPM
-FROM mcr.microsoft.com/playwright/dotnet:v1.49.0-jammy AS runtime
+FROM mcr.microsoft.com/playwright/dotnet:v1.59.0-jammy AS runtime
 ARG WORKER
 ENV TZ=America/Sao_Paulo DOTNET_ENVIRONMENT=Production PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 WORKDIR /app
