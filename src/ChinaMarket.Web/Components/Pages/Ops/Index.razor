@@ -1,0 +1,312 @@
+@page "/operacoes"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = Policies.AdminOnly)]
+@implements IAsyncDisposable
+@using System.Globalization
+@using ChinaMarket.Core.Enums
+@using ChinaMarket.Core.Messaging.Contracts
+@using ChinaMarket.Web.Realtime
+@using ChinaMarket.Web.Services
+@inject OpsDiagnosticsService Diagnostics
+@inject OpsJobsService Jobs
+@inject ScrapeOpsService ScrapeOps
+@inject OrderProgressBroadcaster Broadcaster
+@inject ISnackbar Snackbar
+<PageTitle>ChinaMarket — Operações</PageTitle>
+<MudText Typo="Typo.h5" Class="mb-4">Operações</MudText>
+
+<MudText Typo="Typo.h6" Class="mb-2">Câmbio</MudText>
+<MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-4" data-testid="fx-chips">
+    @if (_fxChips is null)
+    {
+        <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+    }
+    else
+    {
+        @foreach (var chip in _fxChips)
+        {
+            @if (chip is { Available: true, Rate: not null })
+            {
+                <MudChip T="string" Color="Color.Success" Variant="Variant.Filled" Icon="@Icons.Material.Filled.CurrencyExchange">
+                    @chip.Pair @chip.Rate.Value.ToString("0.0000", CultureInfo.InvariantCulture)
+                    (@chip.CapturedAt?.ToLocalTime().ToString("dd/MM HH:mm", CultureInfo.InvariantCulture))
+                </MudChip>
+            }
+            else
+            {
+                <MudChip T="string" Color="Color.Error" Variant="Variant.Filled" Icon="@Icons.Material.Filled.MoneyOff">
+                    @chip.Pair — sem cotação
+                </MudChip>
+            }
+        }
+    }
+</MudStack>
+
+<MudText Typo="Typo.h6" Class="mb-2">Breakers por domínio</MudText>
+<MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-4" data-testid="breaker-chips">
+    @if (_breakers is null)
+    {
+        <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+    }
+    else
+    {
+        @foreach (var b in _breakers.OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase))
+        {
+            @if (b.Value is { } until && until > DateTimeOffset.UtcNow)
+            {
+                <MudChip T="string" Color="Color.Error" Variant="Variant.Filled" Icon="@Icons.Material.Filled.Block">
+                    @b.Key — pausado até @until.ToLocalTime().ToString("dd/MM HH:mm", CultureInfo.InvariantCulture)
+                </MudChip>
+            }
+            else
+            {
+                <MudChip T="string" Color="Color.Success" Variant="Variant.Outlined" Icon="@Icons.Material.Filled.CheckCircle">
+                    @b.Key
+                </MudChip>
+            }
+        }
+    }
+</MudStack>
+
+<MudText Typo="Typo.h6" Class="mb-2">Jobs de scraping</MudText>
+<MudSimpleTable Dense="true" Hover="true" Class="mb-4" data-testid="scrape-jobs">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Plataforma</th>
+            <th>Categoria</th>
+            <th>Cron</th>
+            <th>Habilitado</th>
+            <th style="width: 1%"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (_scrapeJobs is null || _scrapeJobs.Count == 0)
+        {
+            <tr><td colspan="6"><MudText Typo="Typo.body2">Nenhum scrape_job cadastrado.</MudText></td></tr>
+        }
+        else
+        {
+            @foreach (var job in _scrapeJobs)
+            {
+                <tr>
+                    <td>@job.Id</td>
+                    <td>@job.Platform</td>
+                    <td>@(job.Category ?? "—")</td>
+                    <td><code>@job.Cron</code></td>
+                    <td>@(job.Enabled ? "sim" : "não")</td>
+                    <td>
+                        <MudTooltip Text="Executar agora">
+                            <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" Color="Color.Primary" Size="Size.Small"
+                                           OnClick="() => RunScrapeJobNowAsync(job.Id)" data-testid="@($"run-scrape-job-{job.Id}")" />
+                        </MudTooltip>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</MudSimpleTable>
+
+<MudText Typo="Typo.h6" Class="mb-2">Execuções recentes</MudText>
+<MudTable T="ScrapeRunRow" Items="@(_runs ?? [])" Dense="true" Hover="true" Class="mb-4" data-testid="recent-runs">
+    <HeaderContent>
+        <MudTh>Run</MudTh>
+        <MudTh>Plataforma</MudTh>
+        <MudTh>Categoria</MudTh>
+        <MudTh>Status</MudTh>
+        <MudTh>Itens</MudTh>
+        <MudTh>Falhas</MudTh>
+        <MudTh>Bloqueios</MudTh>
+        <MudTh>Início</MudTh>
+        <MudTh>Fim</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Run">@context.Id</MudTd>
+        <MudTd DataLabel="Plataforma">@context.Platform</MudTd>
+        <MudTd DataLabel="Categoria">@(context.Category ?? "—")</MudTd>
+        <MudTd DataLabel="Status">
+            @* error preenchido mesmo em Succeeded (quota parcial) — tooltip explica (riscos 01-05) *@
+            <MudTooltip Text="@(context.Error ?? string.Empty)" Disabled="@(context.Error is null)">
+                <MudChip T="string" Size="Size.Small" Variant="Variant.Filled" Color="@StatusColor(context.Status)">
+                    @context.Status
+                </MudChip>
+            </MudTooltip>
+        </MudTd>
+        <MudTd DataLabel="Itens">@context.ItemsFound</MudTd>
+        <MudTd DataLabel="Falhas">@context.ItemsFailed</MudTd>
+        <MudTd DataLabel="Bloqueios">@context.BlocksDetected</MudTd>
+        <MudTd DataLabel="Início">@Format(context.StartedAt)</MudTd>
+        <MudTd DataLabel="Fim">@Format(context.FinishedAt)</MudTd>
+    </RowTemplate>
+</MudTable>
+
+<MudText Typo="Typo.h6" Class="mb-2">Jobs recorrentes</MudText>
+<MudSimpleTable Dense="true" Hover="true" Class="mb-4" data-testid="recurring-jobs">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Cron</th>
+            <th>Fila</th>
+            <th>Última execução</th>
+            <th>Próxima</th>
+            <th style="width: 1%"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (_jobs is null || _jobs.Count == 0)
+        {
+            <tr><td colspan="6"><MudText Typo="Typo.body2">Nenhum job recorrente registrado.</MudText></td></tr>
+        }
+        else
+        {
+            @foreach (var job in _jobs)
+            {
+                <tr>
+                    <td>@job.Id</td>
+                    <td><code>@job.Cron</code></td>
+                    <td>@job.Queue</td>
+                    <td>@Format(job.LastExecution) @(job.LastJobState is null ? null : $"({job.LastJobState})")</td>
+                    <td>@Format(job.NextExecution)</td>
+                    <td>
+                        <MudTooltip Text="Executar agora">
+                            <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" Color="Color.Primary" Size="Size.Small"
+                                           OnClick="() => TriggerAsync(job.Id)" data-testid="@($"trigger-{job.Id}")" />
+                        </MudTooltip>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</MudSimpleTable>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Spacing="4" Class="mb-4">
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Send"
+               Disabled="@_testing" OnClick="TestQueueAsync" data-testid="test-queue">Testar fila</MudButton>
+    <MudLink Href="/hangfire" Target="_blank">Abrir o dashboard do Hangfire</MudLink>
+</MudStack>
+
+@code {
+    private const int RunsToShow = 50;
+
+    private bool _testing;
+    private IReadOnlyList<RecurringJobRow>? _jobs;
+    private IReadOnlyList<FxRateChipDto>? _fxChips;
+    private IReadOnlyList<ScrapeJobRow>? _scrapeJobs;
+    private List<ScrapeRunRow>? _runs;
+    private IReadOnlyDictionary<string, DateTimeOffset?>? _breakers;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Runs ao vivo: assina o broadcaster in-process (Redis scrapes:progress → evento C#, spec 01-05)
+        Broadcaster.ScrapeRunUpdated += OnScrapeRunUpdatedAsync;
+        await LoadAsync();
+    }
+
+    // Recarrega recorrentes (storage do Hangfire), cotações e runs via serviços de aplicação.
+    private async Task LoadAsync()
+    {
+        _jobs = Jobs.GetRecurringJobs();
+        _fxChips = await Jobs.GetFxChipsAsync();
+        _scrapeJobs = await ScrapeOps.GetJobsAsync();
+        _runs = [.. await ScrapeOps.GetRecentRunsAsync(RunsToShow)];
+        _breakers = await ScrapeOps.GetCircuitStatesAsync();
+    }
+
+    // Atualização em tempo real: troca a linha correspondente sem reload (critério 10 do spec 01-05).
+    private async Task OnScrapeRunUpdatedAsync(ScrapeRunUpdated e)
+    {
+        await InvokeAsync(async () =>
+        {
+            var runs = _runs;
+            if (runs is null)
+                return;
+
+            var i = runs.FindIndex(r => r.Id == e.RunId);
+            if (i >= 0)
+            {
+                var terminal = e.Status is not ScrapeRunStatus.Running and not ScrapeRunStatus.Pending;
+                runs[i] = runs[i] with
+                {
+                    Status = e.Status,
+                    ItemsFound = e.ItemsFound,
+                    ItemsFailed = e.ItemsFailed,
+                    BlocksDetected = e.BlocksDetected,
+                    FinishedAt = terminal ? e.At : runs[i].FinishedAt,
+                };
+            }
+            else
+            {
+                // Run novo que ainda não está na lista: recarrega a tabela inteira do banco
+                _runs = [.. await ScrapeOps.GetRecentRunsAsync(RunsToShow)];
+            }
+            StateHasChanged();
+        });
+    }
+
+    private static Color StatusColor(ScrapeRunStatus status) => status switch
+    {
+        ScrapeRunStatus.Succeeded => Color.Success,
+        ScrapeRunStatus.Running => Color.Info,
+        ScrapeRunStatus.Pending => Color.Default,
+        ScrapeRunStatus.Blocked => Color.Warning,
+        _ => Color.Error,
+    };
+
+    private static string Format(DateTimeOffset? instant) =>
+        instant?.ToLocalTime().ToString("dd/MM HH:mm", CultureInfo.InvariantCulture) ?? "—";
+
+    // "Executar agora" de um scrape_job: cria o run Pending + publica ScrapeRequested (spec 01-05).
+    private async Task RunScrapeJobNowAsync(int jobId)
+    {
+        try
+        {
+            var runId = await ScrapeOps.RunJobNowAsync(jobId);
+            Snackbar.Add($"Run {runId} enfileirado para o scrape_job {jobId}.", Severity.Success);
+            _runs = [.. await ScrapeOps.GetRecentRunsAsync(RunsToShow)];
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Falha ao disparar o scrape_job {jobId}: {ex.Message}", Severity.Error);
+        }
+    }
+
+    // "Executar agora": RecurringJob.Trigger via serviço + Snackbar (spec 00-08 §8).
+    private async Task TriggerAsync(string jobId)
+    {
+        try
+        {
+            Jobs.TriggerNow(jobId);
+            Snackbar.Add($"Job '{jobId}' enfileirado — acompanhe no dashboard do Hangfire.", Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Falha ao disparar '{jobId}': {ex.Message}", Severity.Error);
+        }
+        await LoadAsync();
+    }
+
+    // Publica ScrapeRequested (SmokeTest) na fila e um OrderStepChanged fake no Redis (spec 00-06 §8).
+    private async Task TestQueueAsync()
+    {
+        _testing = true;
+        try
+        {
+            var correlationId = await Diagnostics.PublishQueueSmokeTestAsync();
+            Snackbar.Add($"Teste de fila publicado — acompanhe corr={correlationId:N} nos logs dos workers.", Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Falha ao publicar o teste de fila: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _testing = false;
+        }
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        Broadcaster.ScrapeRunUpdated -= OnScrapeRunUpdatedAsync;
+        return ValueTask.CompletedTask;
+    }
+}
