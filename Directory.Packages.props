@@ -14,7 +14,7 @@
     <PackageVersion Include="OpenTelemetry.Api" Version="1.18.0" />
     <PackageVersion Include="Pgvector" Version="0.3.1" />
     <PackageVersion Include="Pgvector.EntityFrameworkCore" Version="0.2.2" />
-    <PackageVersion Include="EFCore.NamingConventions" Version="10.0.0" />
+    <PackageVersion Include="EFCore.NamingConventions" Version="10.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.0" />
     <!-- Anel de chaves do Data Protection no Postgres (spec 01-02): alinhado ao EF Core 10.0.11 do CPM
          (o pacote depende de Microsoft.EntityFrameworkCore >= 10.0.11) -->
