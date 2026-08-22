@@ -1,0 +1,110 @@
+[
+  {
+    "id": "win11-chrome-131-nvidia-1080p",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1920, "height": 1080, "deviceScaleFactor": 1, "platform": "Win32",
+    "hardwareConcurrency": 8, "deviceMemory": 8,
+    "webglVendor": "Google Inc. (NVIDIA)",
+    "webglRenderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "win11-chrome-131-nvidia-1440p",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 2560, "height": 1440, "deviceScaleFactor": 1, "platform": "Win32",
+    "hardwareConcurrency": 12, "deviceMemory": 16,
+    "webglVendor": "Google Inc. (NVIDIA)",
+    "webglRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "win10-chrome-131-intel-1366",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1366, "height": 768, "deviceScaleFactor": 1, "platform": "Win32",
+    "hardwareConcurrency": 4, "deviceMemory": 8,
+    "webglVendor": "Google Inc. (Intel)",
+    "webglRenderer": "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "win10-chrome-131-intel-1536",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1536, "height": 864, "deviceScaleFactor": 1.25, "platform": "Win32",
+    "hardwareConcurrency": 8, "deviceMemory": 8,
+    "webglVendor": "Google Inc. (Intel)",
+    "webglRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "win11-chrome-131-amd-1080p",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1920, "height": 1080, "deviceScaleFactor": 1, "platform": "Win32",
+    "hardwareConcurrency": 16, "deviceMemory": 16,
+    "webglVendor": "Google Inc. (AMD)",
+    "webglRenderer": "ANGLE (AMD, AMD Radeon RX 580 Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "win10-chrome-131-nvidia-1600",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1600, "height": 900, "deviceScaleFactor": 1, "platform": "Win32",
+    "hardwareConcurrency": 6, "deviceMemory": 8,
+    "webglVendor": "Google Inc. (NVIDIA)",
+    "webglRenderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "win11-chrome-131-intel-1920",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1920, "height": 1080, "deviceScaleFactor": 1, "platform": "Win32",
+    "hardwareConcurrency": 8, "deviceMemory": 16,
+    "webglVendor": "Google Inc. (Intel)",
+    "webglRenderer": "ANGLE (Intel, Intel(R) HD Graphics 630 Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "mac-chrome-131-m1-retina",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1440, "height": 900, "deviceScaleFactor": 2, "platform": "MacIntel",
+    "hardwareConcurrency": 8, "deviceMemory": 8,
+    "webglVendor": "Google Inc. (Apple)",
+    "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "mac-chrome-131-m2-retina",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1512, "height": 982, "deviceScaleFactor": 2, "platform": "MacIntel",
+    "hardwareConcurrency": 10, "deviceMemory": 16,
+    "webglVendor": "Google Inc. (Apple)",
+    "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "mac-chrome-131-intel-1680",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1680, "height": 1050, "deviceScaleFactor": 2, "platform": "MacIntel",
+    "hardwareConcurrency": 8, "deviceMemory": 16,
+    "webglVendor": "Google Inc. (Intel)",
+    "webglRenderer": "ANGLE (Intel, Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "linux-chrome-131-nvidia-1080p",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1920, "height": 1080, "deviceScaleFactor": 1, "platform": "Linux x86_64",
+    "hardwareConcurrency": 8, "deviceMemory": 16,
+    "webglVendor": "Google Inc. (NVIDIA Corporation)",
+    "webglRenderer": "ANGLE (NVIDIA Corporation, NVIDIA GeForce GTX 1660/PCIe/SSE2, OpenGL 4.6.0)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  },
+  {
+    "id": "linux-chrome-131-mesa-1366",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "width": 1366, "height": 768, "deviceScaleFactor": 1, "platform": "Linux x86_64",
+    "hardwareConcurrency": 4, "deviceMemory": 8,
+    "webglVendor": "Google Inc. (Intel)",
+    "webglRenderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (CML GT2), OpenGL 4.6)",
+    "languages": ["pt-BR", "pt", "en-US", "en"]
+  }
+]
